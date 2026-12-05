@@ -11,8 +11,13 @@ license = {text = "GNU General Public License v3.0"}
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
+    # argx is imported directly (cli_help, cli_utils) but only arrived
+    # transitively through pipen. Declare it, and require the release that
+    # keeps the flat dotted namespace aliases gbatch relies on.
+    "argx>=0.4.7,<0.5",
     # pipen-report and pipen-board are required by biopipen
-    "biopipen>=1.7,<2",
+    # 1.7.1 escapes the unescaped % that broke every --help path
+    "biopipen>=1.7.1,<2",
     # "biopipen @ ./biopipen",
 ]
 

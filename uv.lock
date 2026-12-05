@@ -506,14 +506,14 @@ wheels = [
 
 [[package]]
 name = "argx"
-version = "0.4.6"
+version = "0.4.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "python-simpleconf" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/27/a6/477de766eb596c46322b2dcc44aa9a367498b6c08439513e5b791bbe94f1/argx-0.4.6.tar.gz", hash = "sha256:14c7dbb399b19b07c865c17af7128e921852c09c95082229366317f261708f76", size = 151952, upload-time = "2026-11-29T00:06:28.669Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/eb/b2/3e9fe2762f9b0b44dd847ace5670017575dbacbf82baed2eb96ba4306274/argx-0.4.7.tar.gz", hash = "sha256:a216a1a8e70def8a886cb364fe878929eef2edfab25658af0b2d02b29ada4bc0", size = 152934, upload-time = "2026-12-05T22:05:14.164Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f0/d5/e4ea578ead3efacde8a0484458f5a385e721415586e39df7da0b2da7f646/argx-0.4.6-py3-none-any.whl", hash = "sha256:d7a6759104599ab3bd73a3b549d44a0b79db1c3add91ee36cf0446c9300fb500", size = 20175, upload-time = "2026-11-29T00:06:27.633Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/2a/154964eff456d816298e472766d1167d07c3069e151a6a3cc5bfb8d8f4be/argx-0.4.7-py3-none-any.whl", hash = "sha256:720ec75ab516b64dd7d494ffe78a0a383b8832cbbcd82c5b6804fbeb420e8d3c", size = 20315, upload-time = "2026-12-05T22:05:13.24Z" },
 ]
 
 [[package]]
@@ -554,7 +554,7 @@ wheels = [
 
 [[package]]
 name = "biopipen"
-version = "1.7.0"
+version = "1.7.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "datar", extra = ["pandas"] },
@@ -565,9 +565,9 @@ dependencies = [
     { name = "pipen-poplog" },
     { name = "pipen-verbose" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/40/08/fc7acfd90c2e30752c833c5d43930a3591ad76fd8f3210e3a95ecf059267/biopipen-1.7.0.tar.gz", hash = "sha256:130b907f8faeca27389b445441ead6baf90810bea42ccc61085935094eec9058", size = 2785542, upload-time = "2026-12-05T17:52:21.113Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/68/e9/c529b7b7bd6b421f83ec30f140e58373f5f780f59815ae02e7f3661a7f9e/biopipen-1.7.1.tar.gz", hash = "sha256:3e369f40b43056a6a056a23c826fd8fb95e1bfb24dbdc0758e03cfa3808be2cd", size = 2787323, upload-time = "2026-12-05T22:39:02.801Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/09/b3/a1ec00a1c00737133c0ab8ffbad0e63f0924ca65791b5e35a7387b59f6c1/biopipen-1.7.0-py3-none-any.whl", hash = "sha256:34707c948d31021c005cfa9aba0dac8fa40d6694584f6190e8f09ad1c190fee6", size = 1033936, upload-time = "2026-12-05T17:52:19.309Z" },
+    { url = "https://files.pythonhosted.org/packages/10/50/5842f35b0f13ab4790e1d1d79affe2348020fdf224b83d2ed996f7b97ebe/biopipen-1.7.1-py3-none-any.whl", hash = "sha256:ffe9abb3d550d688bdb09eadf067253b10137d15a370d54b7c2766d7a878ed21", size = 1033939, upload-time = "2026-12-05T22:39:01.245Z" },
 ]
 
 [[package]]
@@ -1732,7 +1732,7 @@ name = "exceptiongroup"
 version = "1.3.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/85/ac/f882fe3234606340c8729372da0fb98c634b97a560c9d375d9afea21496b/exceptiongroup-1.3.2.tar.gz", hash = "sha256:ca82e69f0cb535fbde934885744b67669a3efddd50fe7bc00d3398839fcaddec", size = 34687, upload-time = "2026-11-19T22:10:16.815Z" }
 wheels = [
@@ -2365,6 +2365,7 @@ wheels = [
 name = "immunopipe"
 source = { editable = "." }
 dependencies = [
+    { name = "argx" },
     { name = "biopipen" },
 ]
 
@@ -2410,7 +2411,8 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "biopipen", specifier = ">=1.7,<2" },
+    { name = "argx", specifier = ">=0.4.7,<0.5" },
+    { name = "biopipen", specifier = ">=1.7.1,<2" },
     { name = "pipen-cli-gbatch", marker = "extra == 'cli-gbatch'", specifier = ">=1.1.6,<2" },
     { name = "pipen-diagram", marker = "extra == 'diagram'", specifier = ">=1.1,<2" },
     { name = "pipen-dry", marker = "extra == 'dry'", specifier = ">=1.1,<2" },
@@ -6239,8 +6241,8 @@ name = "taskgroup"
 version = "0.2.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "exceptiongroup", marker = "python_full_version < '3.11.5'" },
-    { name = "typing-extensions", marker = "python_full_version < '3.11.5'" },
+    { name = "exceptiongroup", marker = "python_full_version < '3.11'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/f0/8d/e218e0160cc1b692e6e0e5ba34e8865dbb171efeb5fc9a704544b3020605/taskgroup-0.2.2.tar.gz", hash = "sha256:078483ac3e78f2e3f973e2edbf6941374fbea81b9c5d0a96f51d297717f4752d", size = 11504, upload-time = "2025-01-03T09:24:13.761Z" }
 wheels = [
