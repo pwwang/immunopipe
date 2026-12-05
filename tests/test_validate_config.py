@@ -15,6 +15,13 @@ def _run_with_argv(args):
     return stdout
 
 
+def _run_with_argv_full(args):
+    cmd = [sys.executable, "-m", "immunopipe"] + args
+    process = Popen(cmd, stdout=PIPE, stderr=PIPE, text=True)
+    stdout, stderr = process.communicate()
+    return process.returncode, stdout, stderr
+
+
 def test_get_arg_from_cli_eq():
     args = ["script.py", f"@{configs_dir}/sampleinfo.config.toml", "--param=value"]
     result = _get_arg_from_cli("param", default="default", args=args)
@@ -71,6 +78,18 @@ def test_validate_config_gbatch():
     stdout = _run_with_argv(args)
     stdout = re.sub(r"[\s\n]+", " ", stdout)
     assert "options to run pipeline on Google Cloud Batch" in stdout
+
+
+def test_validate_config_gbatch_no_args_prints_usage():
+    returncode, stdout, stderr = _run_with_argv_full(["gbatch"])
+    assert returncode == 0, (
+        f"`immunopipe gbatch` exited with {returncode}\n"
+        f"--- stdout ---\n{stdout}\n--- stderr ---\n{stderr}"
+    )
+    assert "Usage: immunopipe gbatch" in stdout, (
+        f"Usage line missing from stdout\n"
+        f"--- stdout ---\n{stdout}\n--- stderr ---\n{stderr}"
+    )
 
 
 def test_validate_config_torbcellselection_seuratclusteringofallcells():

@@ -133,7 +133,9 @@ async def main(argv):
     cli_gbatch_config = parser.parse_extra_args(fromfile_parse=True, fromfile_keep=True)
     for key, value in vars(cli_gbatch_config.gbatch).items():
         setattr(cli_gbatch_config, key, value)
-        delattr(cli_gbatch_config, f"gbatch.{key}")
+        # argx < 0.4.6 also mirrored dotted dests as flat "gbatch.<key>"
+        # attributes; argx >= 0.4.6 no longer does, so drop it only if present.
+        vars(cli_gbatch_config).pop(f"gbatch.{key}", None)
     del cli_gbatch_config.gbatch
 
     def is_valid(val: Any) -> bool:
