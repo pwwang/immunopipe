@@ -1732,7 +1732,7 @@ name = "exceptiongroup"
 version = "1.3.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/85/ac/f882fe3234606340c8729372da0fb98c634b97a560c9d375d9afea21496b/exceptiongroup-1.3.2.tar.gz", hash = "sha256:ca82e69f0cb535fbde934885744b67669a3efddd50fe7bc00d3398839fcaddec", size = 34687, upload-time = "2026-11-19T22:10:16.815Z" }
 wheels = [
@@ -4044,11 +4044,11 @@ wheels = [
 
 [[package]]
 name = "panpath"
-version = "0.4.14"
+version = "0.5.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/81/c9/29836286269927761e7c1317f27ff15a2d2a0498c9f45b9876916e11fd72/panpath-0.4.14.tar.gz", hash = "sha256:ce110ce5d7edf1e2be2cb1886febfd42fd8551dad52c19600ac4bfe412e2f00e", size = 781145, upload-time = "2026-11-30T17:39:29.368Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/df/38/9f60f7b5ffc416a6892656ba7408ff6e249c1dcfb23f94f92c629e8717f4/panpath-0.5.1.tar.gz", hash = "sha256:d56db8d49696074fd6d4f8db6216d927e4af932221bb4ceec59f02e98c3277f8", size = 804743, upload-time = "2026-12-06T15:04:34.298Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7c/03/39c588588797a37f9822a62b7c3cb80148eeb7ba4ded1e257ffa33d22d87/panpath-0.4.14-py3-none-any.whl", hash = "sha256:fdefe95058e9d800790f6bc646e378275695d08645c5dc307b5b9e4b71b6eda1", size = 73422, upload-time = "2026-11-30T17:39:28.209Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/cd/8324bdb4fd2dbd945544e17a33b564922182087ba89ec4c1ae6fda9b3b3f/panpath-0.5.1-py3-none-any.whl", hash = "sha256:1db57630ba3d8386bf9cf2c29511d22de207debefa89087ce8cb0cf24e19548f", size = 79924, upload-time = "2026-12-06T15:04:33.383Z" },
 ]
 
 [package.optional-dependencies]
@@ -4165,7 +4165,7 @@ report = [
 
 [[package]]
 name = "pipen-cli-gbatch"
-version = "1.2.3"
+version = "1.2.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "panpath", extra = ["async-gs"] },
@@ -4175,9 +4175,9 @@ dependencies = [
     { name = "python-slugify", version = "8.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "python-slugify", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9a/86/2b748f96398a6708876a2a0bec8c7c590073b97b40e5bf70026c04c7c22a/pipen_cli_gbatch-1.2.3.tar.gz", hash = "sha256:c0f352ef3ce92c9ae7129d347aed0505c68f8e007d292741ff448b9dcf75a944", size = 354288, upload-time = "2026-12-04T22:47:35.938Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/13/b1/78b57bdbee020ae4d5324297d991dd0297672d817a870763b647547c8236/pipen_cli_gbatch-1.2.4.tar.gz", hash = "sha256:a414bae60bdd7df3148f08dbdba4d3bf0bed25f715c51931e9f388ad0eb60b44", size = 426983, upload-time = "2026-12-06T06:43:36.673Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ee/a4/d9c31fb492f05063d5265052f7eb37ad27a3436719c2d88337be9b1654ce/pipen_cli_gbatch-1.2.3-py3-none-any.whl", hash = "sha256:01ee81c978b94d21efd44f8ec84c40eb58a5b1f9c8f84d6bbb132784b3b79f41", size = 20521, upload-time = "2026-12-04T22:47:34.647Z" },
+    { url = "https://files.pythonhosted.org/packages/67/5a/a8524559036dc3351f1f6aad37e959989b69d45b70bdb2157b691f18836a/pipen_cli_gbatch-1.2.4-py3-none-any.whl", hash = "sha256:e019fe0b6081f1fab6e435b51d615d150bb4b6e24338bf3f4eae480bdbee9682", size = 20516, upload-time = "2026-12-06T06:43:35.644Z" },
 ]
 
 [[package]]
@@ -6241,8 +6241,8 @@ name = "taskgroup"
 version = "0.2.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "exceptiongroup", marker = "python_full_version < '3.11'" },
-    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
+    { name = "exceptiongroup", marker = "python_full_version < '3.11.5'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.11.5'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/f0/8d/e218e0160cc1b692e6e0e5ba34e8865dbb171efeb5fc9a704544b3020605/taskgroup-0.2.2.tar.gz", hash = "sha256:078483ac3e78f2e3f973e2edbf6941374fbea81b9c5d0a96f51d297717f4752d", size = 11504, upload-time = "2025-01-03T09:24:13.761Z" }
 wheels = [
@@ -6706,7 +6706,7 @@ wheels = [
 
 [[package]]
 name = "xqute"
-version = "2.3.2"
+version = "2.3.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -6714,9 +6714,9 @@ dependencies = [
     { name = "rich" },
     { name = "simplug" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/63/eb/b6f861187304b87fcbeb147621202c44b83b3d011044c13d645cff78b5ff/xqute-2.3.2.tar.gz", hash = "sha256:c19ff15a574ca040c9bbddd4dae6ae37a8573be993c92f89a0d18494207377c1", size = 756184, upload-time = "2026-12-04T22:43:14.804Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d6/cf/82e9dd14294f3bcd687f514b728109e17d21de3847d299e57dbd50cfab33/xqute-2.3.4.tar.gz", hash = "sha256:0996d5652b6a650688e538c26d390cc1b749035f65527ed95a7007045a198e4d", size = 765218, upload-time = "2026-12-06T07:20:13.544Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/64/65/6c5fd4544ac3ead1b371b43e6efdbfe881e6aca6b450ea97be56d14f2d2c/xqute-2.3.2-py3-none-any.whl", hash = "sha256:b51e69de6df93cea4a9dde98ceea813bce91c70cb9cccdcb91714f5e0142c4d3", size = 61032, upload-time = "2026-12-04T22:43:13.303Z" },
+    { url = "https://files.pythonhosted.org/packages/b6/cc/306c236b8e6e5fc86f19c8ec62be17c3e195fa229e78e372e8f7597e3591/xqute-2.3.4-py3-none-any.whl", hash = "sha256:628476c0dcd79d838ca254cc626ba5f3b34eeb5c82dbbd543c75d5e26501acf2", size = 66342, upload-time = "2026-12-06T07:20:12.369Z" },
 ]
 
 [[package]]
