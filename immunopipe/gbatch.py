@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import sys
-from typing import Any
+from collections.abc import Mapping
 
+from argx.utils import import_pyfile
 from simpleconf import Config
 from panpath import PanPath
 from xqute.utils import logger
@@ -19,6 +20,67 @@ from pipen_cli_gbatch import (
 from .pipeline import Immunopipe, parser  # type: ignore
 
 sys.excepthook = sys.__excepthook__
+
+
+def _user_supplied(argv, option_strings):
+    """Check if any of the given options was typed on the command line.
+
+    Args:
+        argv: The command line arguments, excluding the program name.
+        option_strings: The option strings to look for.
+
+    Returns:
+        True if the option was given, either as ``--opt value``, ``--opt=value``,
+        or a dotted sub-option ``--opt.sub value``.
+    """
+    accepted = set(option_strings)
+    for tok in argv:
+        head = tok.split("=", 1)[0] if "=" in tok else tok
+        if head in accepted or any(head.startswith(f"{opt}.") for opt in accepted):
+            return True
+
+    return False
+
+
+def _config_gbatch_keys(argv, prefix_chars):
+    """Collect normalized ``[gbatch]`` keys defined in ``@config`` files in ``argv``.
+
+    Args:
+        argv: The command line arguments, excluding the program name.
+        prefix_chars: ``fromfile_prefix_chars`` used by the parser.
+
+    Returns:
+        A set of normalized keys (``-`` replaced with ``_``) under ``gbatch``.
+    """
+    if not prefix_chars:
+        return set()
+
+    if "--" in argv:
+        argv = argv[: argv.index("--")]
+
+    keys = set()
+    for tok in argv:
+        if not tok or tok[0] not in prefix_chars or tok.endswith(".txt"):
+            continue
+        path = tok[1:]
+        if not path:
+            continue
+        try:
+            conf = (
+                import_pyfile(path)
+                if path.endswith(".py")
+                else Config.load(path)
+            )
+        except Exception:
+            continue
+
+        if not isinstance(conf, Mapping):
+            continue
+        gbatch_conf = conf.get("gbatch")
+        if isinstance(gbatch_conf, Mapping):
+            keys.update(str(k).replace("-", "_") for k in gbatch_conf)
+
+    return keys
 
 
 class ImmunopipeGbatchDaemon(CliGbatchDaemonPipeline):
@@ -138,14 +200,21 @@ async def main(argv):
         vars(cli_gbatch_config).pop(f"gbatch.{key}", None)
     del cli_gbatch_config.gbatch
 
-    def is_valid(val: Any) -> bool:
-        """Check if a value is valid (not None, not empty string, not empty list).
-        """
-        if val is None:
-            return False
-        if isinstance(val, bool):
-            return True
-        return bool(val)
+    option_strings_by_dest = {}
+    for action in parser._extra_parser._actions:
+        option_strings_by_dest.setdefault(action.dest, []).extend(
+            action.option_strings
+        )
+        if action.dest.startswith("gbatch."):
+            option_strings_by_dest.setdefault(
+                action.dest[len("gbatch."):], []
+            ).extend(action.option_strings)
+
+    argv_opts = argv[: argv.index("--")] if "--" in argv else argv
+    config_keys = _config_gbatch_keys(
+        argv_opts,
+        parser._extra_parser.fromfile_prefix_chars,
+    )
 
     defaults = await CliGbatchPlugin._get_defaults_from_config(
         CONFIG_FILES,
@@ -174,7 +243,8 @@ async def main(argv):
         if (
             key == "command"
             or val is None
-            or is_valid(getattr(cli_gbatch_config, key, None))
+            or key.replace("-", "_") in config_keys
+            or _user_supplied(argv_opts, option_strings_by_dest.get(key, []))
         ):
             continue
 
