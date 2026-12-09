@@ -50,13 +50,15 @@ jobs:
 
       - name: Create conda environment (if not restored)
         if: steps.restore-conda.outputs.cache-hit != 'true'
-        env:
-          # TEMP: conda-forge lists r-memoise 2.0.1 build r45hacb3a79_5 in repodata, but that
-          # file answers 404 on conda-static, so the solve cannot download it. Pin the
-          # previous build instead. Remove this pin (and the one in
-          # docker/environment_rpkgs.yml) once the channel serves a working build.
-          # Evidence: run 48219798893, job 148044980114.
-          CONDA_PINNED_PACKAGES: r-memoise=2.0.1=r45hc72bb7e_4
+        # env:
+        #   # TEMP: conda-forge lists r-memoise 2.0.1 build r45hacb3a79_5 in repodata, but that
+        #   # file answers 404 on conda-static, so the solve cannot download it. Pin the
+        #   # previous build instead. Remove this pin (and the one in
+        #   # docker/environment_rpkgs.yml) once the channel serves a working build.
+        #   # Evidence: run 48219798893, job 148044980114.
+        #   # ----
+        #   # It is reviewed as of Dec 9, 2026
+        #   # CONDA_PINNED_PACKAGES: r-memoise=2.0.1=r45hc72bb7e_4
         run: |
           conda env create -y -f docker/environment_base.yml --name immunopipe
           conda activate immunopipe
