@@ -554,7 +554,7 @@ wheels = [
 
 [[package]]
 name = "biopipen"
-version = "1.7.1"
+version = "1.7.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "datar", extra = ["pandas"] },
@@ -565,9 +565,9 @@ dependencies = [
     { name = "pipen-poplog" },
     { name = "pipen-verbose" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/68/e9/c529b7b7bd6b421f83ec30f140e58373f5f780f59815ae02e7f3661a7f9e/biopipen-1.7.1.tar.gz", hash = "sha256:3e369f40b43056a6a056a23c826fd8fb95e1bfb24dbdc0758e03cfa3808be2cd", size = 2787323, upload-time = "2026-12-05T22:39:02.801Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/60/17/48bea28d6f136db88796de66458f85eccf3dd5366295b3f86b6d4f43b787/biopipen-1.7.2.tar.gz", hash = "sha256:5bae7aac3dc5c88289aaf52e795ff9ec52eedad883b78998e25f811f29c604a1", size = 2788949, upload-time = "2026-12-11T00:48:00.789Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/10/50/5842f35b0f13ab4790e1d1d79affe2348020fdf224b83d2ed996f7b97ebe/biopipen-1.7.1-py3-none-any.whl", hash = "sha256:ffe9abb3d550d688bdb09eadf067253b10137d15a370d54b7c2766d7a878ed21", size = 1033939, upload-time = "2026-12-05T22:39:01.245Z" },
+    { url = "https://files.pythonhosted.org/packages/2c/b2/a37edb26df7c33b92e53f4159c547f977aba0738e7645f7f1ebb510a5805/biopipen-1.7.2-py3-none-any.whl", hash = "sha256:3211daf68c87449dee7ce1fbce11d18548d20781e4a7a959c390ac78dbaeb74d", size = 1034308, upload-time = "2026-12-11T00:47:59.216Z" },
 ]
 
 [[package]]
@@ -2279,7 +2279,7 @@ wheels = [
 
 [[package]]
 name = "idna"
-version = "3.21"
+version = "3.22"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
@@ -2308,9 +2308,9 @@ resolution-markers = [
     "python_full_version >= '3.11' and python_full_version < '3.11.3' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.10.*'",
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz", hash = "sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb", size = 225738, upload-time = "2026-12-04T01:41:56.416Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz", hash = "sha256:136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed", size = 227462, upload-time = "2026-12-10T23:00:32.737Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl", hash = "sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7", size = 69750, upload-time = "2026-12-04T01:41:55.252Z" },
+    { url = "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl", hash = "sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4", size = 70668, upload-time = "2026-12-10T23:00:31.536Z" },
 ]
 
 [[package]]
@@ -4292,7 +4292,7 @@ wheels = [
 
 [[package]]
 name = "pipen-report"
-version = "1.3.4"
+version = "1.3.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "copier", version = "9.10.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
@@ -4306,9 +4306,9 @@ dependencies = [
     { name = "python-slugify", version = "8.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "python-slugify", version = "9.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f2/8c/47296e9c0726aac1cd2d0d96ba8df66d1d11c17013ab9b78e3507da59e6b/pipen_report-1.3.4.tar.gz", hash = "sha256:5111b0a6fe3afb37acc70f3853c6c89d0dcaba2024557393b8d167eb252cdedf", size = 7367793, upload-time = "2026-12-04T23:03:08.123Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/de/94/7d4514902b586c690c763633cce2bc27803712dec2d194ec2d12d961dc7b/pipen_report-1.3.5.tar.gz", hash = "sha256:7316a5e77623155d19040dcd685a89442ad2a17c02e15d1205ef12342bdb5cd5", size = 7372132, upload-time = "2026-12-09T21:38:55.814Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/09/e5/1de6ab36326fd1e5c8211ddaa68bfc9b2cdecb628d4b6264c808ab8e7872/pipen_report-1.3.4-py3-none-any.whl", hash = "sha256:9b17a074bd798b2a28148f78e5c1be4001339dfb6b2c32768a1352444679c4fe", size = 94837, upload-time = "2026-12-04T23:03:06.717Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/b5/86b11892abefe29c4cb8fe9bc787995b033096d1a125592e884a64a833d0/pipen_report-1.3.5-py3-none-any.whl", hash = "sha256:a1458837ff565fc5624a491a312d16ac939fc6aaa819a964321bab27929f8a13", size = 95538, upload-time = "2026-12-09T21:38:54.534Z" },
 ]
 
 [[package]]
@@ -6896,7 +6896,7 @@ resolution-markers = [
     "python_full_version == '3.10.*'",
 ]
 dependencies = [
-    { name = "idna", version = "3.21", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+    { name = "idna", version = "3.22", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "multidict", version = "7.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.10.*'" },
     { name = "multidict", version = "7.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "propcache", version = "0.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
