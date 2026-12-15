@@ -46,6 +46,7 @@ dev = [
     "pytest-cov>=7.0.0",
     "pipen-dry>=1.1,<2",
     "pipen-runinfo>=1.1,<2",
+    "hypothesis>=6.141.1",
 ]
 
 [tool.pytest.ini_options]
