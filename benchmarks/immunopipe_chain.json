@@ -1,0 +1,765 @@
+{
+  "kind": "immunopipe_chain",
+  "environment": {
+    "python_version": "3.12.16",
+    "python_executable": "/home/pwwang/github/immunopipe/.venv/bin/python",
+    "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpu_model": "13th Gen Intel(R) Core(TM) i9-13900",
+    "cpu_count": 32,
+    "in_wsl": true,
+    "wsl_distro": "Ubuntu-24.04",
+    "kernel": "6.18.40.1-microsoft-standard-WSL2"
+  },
+  "cold_imports": [
+    {
+      "module": "immunopipe",
+      "package": "immunopipe",
+      "runs": 5,
+      "startup_median_seconds": 0.006366,
+      "import_median_seconds": 0.613245,
+      "import_min_seconds": 0.589932,
+      "import_max_seconds": 0.640316,
+      "import_delta_median_seconds": 0.606879,
+      "import_runs": [
+        0.639825,
+        0.589932,
+        0.6117,
+        0.613245,
+        0.640316
+      ]
+    },
+    {
+      "module": "immunopipe.pipeline",
+      "package": "immunopipe (pipeline entry)",
+      "runs": 5,
+      "startup_median_seconds": 0.006727,
+      "import_median_seconds": 0.620552,
+      "import_min_seconds": 0.596761,
+      "import_max_seconds": 0.648772,
+      "import_delta_median_seconds": 0.613824,
+      "import_runs": [
+        0.596761,
+        0.623387,
+        0.620552,
+        0.615721,
+        0.648772
+      ]
+    },
+    {
+      "module": "argx",
+      "package": "argx",
+      "runs": 5,
+      "startup_median_seconds": 0.006328,
+      "import_median_seconds": 0.045203,
+      "import_min_seconds": 0.044551,
+      "import_max_seconds": 0.045723,
+      "import_delta_median_seconds": 0.038875,
+      "import_runs": [
+        0.045717,
+        0.044551,
+        0.045203,
+        0.044727,
+        0.045723
+      ]
+    },
+    {
+      "module": "biopipen",
+      "package": "biopipen",
+      "runs": 5,
+      "startup_median_seconds": 0.006004,
+      "import_median_seconds": 0.006003,
+      "import_min_seconds": 0.005838,
+      "import_max_seconds": 0.006195,
+      "import_delta_median_seconds": -1e-06,
+      "import_runs": [
+        0.006126,
+        0.005838,
+        0.006003,
+        0.005855,
+        0.006195
+      ]
+    },
+    {
+      "module": "biopipen.core.config",
+      "package": "biopipen",
+      "runs": 5,
+      "startup_median_seconds": 0.006363,
+      "import_median_seconds": 0.045993,
+      "import_min_seconds": 0.044929,
+      "import_max_seconds": 0.047253,
+      "import_delta_median_seconds": 0.03963,
+      "import_runs": [
+        0.045718,
+        0.044929,
+        0.047253,
+        0.045993,
+        0.046184
+      ]
+    },
+    {
+      "module": "datar",
+      "package": "datar",
+      "runs": 5,
+      "startup_median_seconds": 0.006345,
+      "import_median_seconds": 0.266222,
+      "import_min_seconds": 0.246407,
+      "import_max_seconds": 0.286693,
+      "import_delta_median_seconds": 0.259877,
+      "import_runs": [
+        0.246407,
+        0.27087,
+        0.286693,
+        0.262451,
+        0.266222
+      ]
+    },
+    {
+      "module": "datar_numpy",
+      "package": "datar-numpy",
+      "runs": 5,
+      "startup_median_seconds": 0.007257,
+      "import_median_seconds": 0.286657,
+      "import_min_seconds": 0.25999,
+      "import_max_seconds": 0.320893,
+      "import_delta_median_seconds": 0.279401,
+      "import_runs": [
+        0.288621,
+        0.286657,
+        0.320893,
+        0.261833,
+        0.25999
+      ]
+    },
+    {
+      "module": "datar_pandas",
+      "package": "datar-pandas",
+      "runs": 5,
+      "startup_median_seconds": 0.00631,
+      "import_median_seconds": 0.269197,
+      "import_min_seconds": 0.251657,
+      "import_max_seconds": 0.298265,
+      "import_delta_median_seconds": 0.262886,
+      "import_runs": [
+        0.290592,
+        0.266994,
+        0.269197,
+        0.298265,
+        0.251657
+      ]
+    },
+    {
+      "module": "diot",
+      "package": "diot",
+      "runs": 5,
+      "startup_median_seconds": 0.006517,
+      "import_median_seconds": 0.013985,
+      "import_min_seconds": 0.01361,
+      "import_max_seconds": 0.015032,
+      "import_delta_median_seconds": 0.007468,
+      "import_runs": [
+        0.013985,
+        0.015032,
+        0.014747,
+        0.013757,
+        0.01361
+      ]
+    },
+    {
+      "module": "liquid",
+      "package": "liquidpy",
+      "runs": 5,
+      "startup_median_seconds": 0.006349,
+      "import_median_seconds": 0.036274,
+      "import_min_seconds": 0.035809,
+      "import_max_seconds": 0.03722,
+      "import_delta_median_seconds": 0.029925,
+      "import_runs": [
+        0.03722,
+        0.036399,
+        0.035809,
+        0.036274,
+        0.036237
+      ]
+    },
+    {
+      "module": "pdtypes",
+      "package": "pdtypes",
+      "runs": 5,
+      "startup_median_seconds": 0.006686,
+      "import_median_seconds": 0.227279,
+      "import_min_seconds": 0.221707,
+      "import_max_seconds": 0.243035,
+      "import_delta_median_seconds": 0.220593,
+      "import_runs": [
+        0.227279,
+        0.240958,
+        0.243035,
+        0.222314,
+        0.221707
+      ]
+    },
+    {
+      "module": "pipen",
+      "package": "pipen",
+      "runs": 5,
+      "startup_median_seconds": 0.006561,
+      "import_median_seconds": 0.091401,
+      "import_min_seconds": 0.090384,
+      "import_max_seconds": 0.105403,
+      "import_delta_median_seconds": 0.08484,
+      "import_runs": [
+        0.105403,
+        0.092564,
+        0.090384,
+        0.091401,
+        0.091252
+      ]
+    },
+    {
+      "module": "pipen_annotate",
+      "package": "pipen-annotate",
+      "runs": 5,
+      "startup_median_seconds": 0.006342,
+      "import_median_seconds": 0.096521,
+      "import_min_seconds": 0.094451,
+      "import_max_seconds": 0.10287,
+      "import_delta_median_seconds": 0.090178,
+      "import_runs": [
+        0.096521,
+        0.094451,
+        0.101184,
+        0.10287,
+        0.096357
+      ]
+    },
+    {
+      "module": "pipen_args",
+      "package": "pipen-args",
+      "runs": 5,
+      "startup_median_seconds": 0.006797,
+      "import_median_seconds": 0.107686,
+      "import_min_seconds": 0.104768,
+      "import_max_seconds": 0.110689,
+      "import_delta_median_seconds": 0.100889,
+      "import_runs": [
+        0.107686,
+        0.104768,
+        0.11034,
+        0.107028,
+        0.110689
+      ]
+    },
+    {
+      "module": "pipen_cli_gbatch",
+      "package": "pipen-cli-gbatch",
+      "runs": 5,
+      "startup_median_seconds": 0.006525,
+      "import_median_seconds": 0.106019,
+      "import_min_seconds": 0.100567,
+      "import_max_seconds": 0.108322,
+      "import_delta_median_seconds": 0.099494,
+      "import_runs": [
+        0.106019,
+        0.104205,
+        0.107669,
+        0.100567,
+        0.108322
+      ]
+    },
+    {
+      "module": "pipen_filters",
+      "package": "pipen-filters",
+      "runs": 5,
+      "startup_median_seconds": 0.006698,
+      "import_median_seconds": 0.098693,
+      "import_min_seconds": 0.096793,
+      "import_max_seconds": 0.105327,
+      "import_delta_median_seconds": 0.091995,
+      "import_runs": [
+        0.098693,
+        0.096793,
+        0.102838,
+        0.097362,
+        0.105327
+      ]
+    },
+    {
+      "module": "pipen_report",
+      "package": "pipen-report",
+      "runs": 5,
+      "startup_median_seconds": 0.006631,
+      "import_median_seconds": 0.224892,
+      "import_min_seconds": 0.219265,
+      "import_max_seconds": 0.240211,
+      "import_delta_median_seconds": 0.218261,
+      "import_runs": [
+        0.240211,
+        0.230901,
+        0.22072,
+        0.224892,
+        0.219265
+      ]
+    },
+    {
+      "module": "pipen_runinfo",
+      "package": "pipen-runinfo",
+      "runs": 5,
+      "startup_median_seconds": 0.006387,
+      "import_median_seconds": 0.091748,
+      "import_min_seconds": 0.089653,
+      "import_max_seconds": 0.09335,
+      "import_delta_median_seconds": 0.085361,
+      "import_runs": [
+        0.0906,
+        0.089653,
+        0.091832,
+        0.09335,
+        0.091748
+      ]
+    },
+    {
+      "module": "simplug",
+      "package": "simplug",
+      "runs": 5,
+      "startup_median_seconds": 0.006237,
+      "import_median_seconds": 0.03275,
+      "import_min_seconds": 0.032003,
+      "import_max_seconds": 0.033114,
+      "import_delta_median_seconds": 0.026513,
+      "import_runs": [
+        0.03275,
+        0.032526,
+        0.032003,
+        0.032753,
+        0.033114
+      ]
+    },
+    {
+      "module": "simpleconf",
+      "package": "python-simpleconf",
+      "runs": 5,
+      "startup_median_seconds": 0.006371,
+      "import_median_seconds": 0.042562,
+      "import_min_seconds": 0.041323,
+      "import_max_seconds": 0.053429,
+      "import_delta_median_seconds": 0.036191,
+      "import_runs": [
+        0.042562,
+        0.041323,
+        0.041439,
+        0.043545,
+        0.053429
+      ]
+    },
+    {
+      "module": "varname",
+      "package": "python-varname",
+      "runs": 5,
+      "startup_median_seconds": 0.006414,
+      "import_median_seconds": 0.023477,
+      "import_min_seconds": 0.02226,
+      "import_max_seconds": 0.025097,
+      "import_delta_median_seconds": 0.017063,
+      "import_runs": [
+        0.025097,
+        0.023477,
+        0.023597,
+        0.02226,
+        0.022396
+      ]
+    },
+    {
+      "module": "xqute",
+      "package": "xqute",
+      "runs": 5,
+      "startup_median_seconds": 0.006449,
+      "import_median_seconds": 0.064752,
+      "import_min_seconds": 0.064103,
+      "import_max_seconds": 0.065509,
+      "import_delta_median_seconds": 0.058303,
+      "import_runs": [
+        0.065007,
+        0.064103,
+        0.064752,
+        0.065509,
+        0.064322
+      ]
+    },
+    {
+      "module": "panpath",
+      "package": "panpath (skipped repo)",
+      "runs": 5,
+      "startup_median_seconds": 0.006305,
+      "import_median_seconds": 0.038766,
+      "import_min_seconds": 0.03784,
+      "import_max_seconds": 0.042649,
+      "import_delta_median_seconds": 0.032461,
+      "import_runs": [
+        0.03784,
+        0.037847,
+        0.038766,
+        0.042649,
+        0.04044
+      ]
+    }
+  ],
+  "chain": [
+    {
+      "package": "argx",
+      "desc": "ArgumentParser: 3 args, parse fixed argv (immunopipe cli_utils pattern)",
+      "setup_seconds": 0.023421,
+      "status": "ok",
+      "first_call_seconds": 0.0001,
+      "repeat_call_seconds_median": 1.2e-05,
+      "repeat_call_seconds_min": 9e-06,
+      "repeat_call_seconds_max": 2.6e-05,
+      "repeats": 7,
+      "repeat_runs": [
+        2.6e-05,
+        1.7e-05,
+        1.3e-05,
+        1.2e-05,
+        1e-05,
+        9e-06,
+        9e-06
+      ],
+      "first_over_repeat_ratio": 8.645
+    },
+    {
+      "package": "python-simpleconf",
+      "desc": "Config.load on a nested dict (immunopipe mcp/toml_generator pattern)",
+      "setup_seconds": 3e-06,
+      "status": "ok",
+      "first_call_seconds": 0.000283,
+      "repeat_call_seconds_median": 5.4e-05,
+      "repeat_call_seconds_min": 5e-05,
+      "repeat_call_seconds_max": 0.000101,
+      "repeats": 7,
+      "repeat_runs": [
+        6e-05,
+        6.4e-05,
+        0.000101,
+        5.4e-05,
+        5.2e-05,
+        5.1e-05,
+        5e-05
+      ],
+      "first_over_repeat_ratio": 5.252
+    },
+    {
+      "package": "diot",
+      "desc": "Diot nested attribute access d.b.c[2].d (config items pattern)",
+      "setup_seconds": 5.1e-05,
+      "status": "ok",
+      "first_call_seconds": 2e-06,
+      "repeat_call_seconds_median": 1e-06,
+      "repeat_call_seconds_min": 1e-06,
+      "repeat_call_seconds_max": 1e-06,
+      "repeats": 7,
+      "repeat_runs": [
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06
+      ],
+      "first_over_repeat_ratio": 2.391
+    },
+    {
+      "package": "pipen",
+      "desc": "Pipen(name, procs=[Proc]) construction, no run",
+      "setup_seconds": 0.04165,
+      "status": "ok",
+      "first_call_seconds": 0.189622,
+      "repeat_call_seconds_median": 0.0001,
+      "repeat_call_seconds_min": 9.9e-05,
+      "repeat_call_seconds_max": 0.000129,
+      "repeats": 7,
+      "repeat_runs": [
+        0.000129,
+        0.000105,
+        0.0001,
+        9.9e-05,
+        9.9e-05,
+        0.000118,
+        0.0001
+      ],
+      "first_over_repeat_ratio": 1891.172
+    },
+    {
+      "package": "pipen-annotate",
+      "desc": "annotate(ProcClass) docstring annotation parse (immunopipe processes.py pattern)",
+      "setup_seconds": 4.7e-05,
+      "status": "ok",
+      "first_call_seconds": 0.000433,
+      "repeat_call_seconds_median": 0.0,
+      "repeat_call_seconds_min": 0.0,
+      "repeat_call_seconds_max": 1e-06,
+      "repeats": 7,
+      "repeat_runs": [
+        1e-06,
+        1e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_over_repeat_ratio": 1492.662
+    },
+    {
+      "package": "pipen-args",
+      "desc": "pipen_args.Parser.parse_args(_internal=True) on one parser with set_cli_args",
+      "setup_seconds": 0.000206,
+      "status": "ok",
+      "first_call_seconds": 3.3e-05,
+      "repeat_call_seconds_median": 0.0,
+      "repeat_call_seconds_min": 0.0,
+      "repeat_call_seconds_max": 1e-06,
+      "repeats": 7,
+      "repeat_runs": [
+        1e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_over_repeat_ratio": 295.773
+    },
+    {
+      "package": "pipen-filters",
+      "desc": "FILTERS['slugify']('Hello World') (immunopipe processes.py FILTERS pattern)",
+      "setup_seconds": 2e-06,
+      "status": "ok",
+      "first_call_seconds": 1.3e-05,
+      "repeat_call_seconds_median": 2e-06,
+      "repeat_call_seconds_min": 2e-06,
+      "repeat_call_seconds_max": 5e-06,
+      "repeats": 7,
+      "repeat_runs": [
+        5e-06,
+        3e-06,
+        2e-06,
+        2e-06,
+        2e-06,
+        2e-06,
+        2e-06
+      ],
+      "first_over_repeat_ratio": 5.69
+    },
+    {
+      "package": "simplug",
+      "desc": "Simplug hook call with one plugin impl (pipen plugin manager substrate)",
+      "setup_seconds": 0.000198,
+      "status": "ok",
+      "first_call_seconds": 0.000129,
+      "repeat_call_seconds_median": 5.3e-05,
+      "repeat_call_seconds_min": 4.2e-05,
+      "repeat_call_seconds_max": 8.5e-05,
+      "repeats": 7,
+      "repeat_runs": [
+        8.5e-05,
+        7e-05,
+        5.9e-05,
+        5.3e-05,
+        4.7e-05,
+        4.6e-05,
+        4.2e-05
+      ],
+      "first_over_repeat_ratio": 2.406
+    },
+    {
+      "package": "liquidpy",
+      "desc": "Liquid template render of a small for-loop (biopipen templated configs)",
+      "setup_seconds": 0.002202,
+      "status": "ok",
+      "first_call_seconds": 0.000407,
+      "repeat_call_seconds_median": 8e-06,
+      "repeat_call_seconds_min": 6e-06,
+      "repeat_call_seconds_max": 1.4e-05,
+      "repeats": 7,
+      "repeat_runs": [
+        1.4e-05,
+        1e-05,
+        8e-06,
+        8e-06,
+        7e-06,
+        7e-06,
+        6e-06
+      ],
+      "first_over_repeat_ratio": 50.571
+    },
+    {
+      "package": "python-varname",
+      "desc": "nameof(x), nameof(y) on two fixed locals",
+      "setup_seconds": 3e-06,
+      "status": "ok",
+      "first_call_seconds": 0.004079,
+      "repeat_call_seconds_median": 0.000349,
+      "repeat_call_seconds_min": 0.000336,
+      "repeat_call_seconds_max": 0.000554,
+      "repeats": 7,
+      "repeat_runs": [
+        0.000349,
+        0.00044,
+        0.000554,
+        0.000344,
+        0.000342,
+        0.000468,
+        0.000336
+      ],
+      "first_over_repeat_ratio": 11.678
+    },
+    {
+      "package": "pdtypes",
+      "desc": "patched pandas DataFrame str(df) repr",
+      "setup_seconds": 0.175117,
+      "status": "ok",
+      "first_call_seconds": 0.000861,
+      "repeat_call_seconds_median": 0.000282,
+      "repeat_call_seconds_min": 0.000267,
+      "repeat_call_seconds_max": 0.000391,
+      "repeats": 7,
+      "repeat_runs": [
+        0.000391,
+        0.0003,
+        0.000328,
+        0.000282,
+        0.000267,
+        0.000268,
+        0.000281
+      ],
+      "first_over_repeat_ratio": 3.052
+    },
+    {
+      "package": "datar",
+      "desc": "tibble + mutate(f.x + 1) on a 4-row frame",
+      "setup_seconds": 0.219718,
+      "status": "ok",
+      "first_call_seconds": 0.029445,
+      "repeat_call_seconds_median": 0.000652,
+      "repeat_call_seconds_min": 0.000622,
+      "repeat_call_seconds_max": 0.00096,
+      "repeats": 7,
+      "repeat_runs": [
+        0.00096,
+        0.000693,
+        0.000644,
+        0.000656,
+        0.000622,
+        0.000648,
+        0.000652
+      ],
+      "first_over_repeat_ratio": 45.13
+    },
+    {
+      "package": "datar-pandas",
+      "desc": "pandas backend registered: tibble + mutate(f.x + 1)",
+      "setup_seconds": 0.00026,
+      "status": "ok",
+      "first_call_seconds": 0.000767,
+      "repeat_call_seconds_median": 0.000643,
+      "repeat_call_seconds_min": 0.000604,
+      "repeat_call_seconds_max": 0.000659,
+      "repeats": 7,
+      "repeat_runs": [
+        0.000649,
+        0.000646,
+        0.000643,
+        0.000659,
+        0.000612,
+        0.000604,
+        0.000629
+      ],
+      "first_over_repeat_ratio": 1.193
+    },
+    {
+      "package": "datar-numpy",
+      "desc": "numpy backend registered: datar.base.mean on 100k float array",
+      "setup_seconds": 0.062432,
+      "status": "ok",
+      "first_call_seconds": 0.000238,
+      "repeat_call_seconds_median": 1.9e-05,
+      "repeat_call_seconds_min": 1.8e-05,
+      "repeat_call_seconds_max": 3.4e-05,
+      "repeats": 7,
+      "repeat_runs": [
+        3.4e-05,
+        2.3e-05,
+        2e-05,
+        1.9e-05,
+        1.8e-05,
+        1.9e-05,
+        1.8e-05
+      ],
+      "first_over_repeat_ratio": 12.544
+    },
+    {
+      "package": "biopipen",
+      "desc": "biopipen.core.config.config attribute access (ConfigItems/Diot + simpleconf load)",
+      "setup_seconds": 0.001549,
+      "status": "ok",
+      "first_call_seconds": 4e-06,
+      "repeat_call_seconds_median": 1e-06,
+      "repeat_call_seconds_min": 1e-06,
+      "repeat_call_seconds_max": 2e-06,
+      "repeats": 7,
+      "repeat_runs": [
+        2e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06,
+        1e-06
+      ],
+      "first_over_repeat_ratio": 3.162
+    },
+    {
+      "package": "xqute",
+      "desc": "LocalScheduler(workdir=tmp) construction (pipen scheduler substrate)",
+      "setup_seconds": 0.000176,
+      "status": "ok",
+      "first_call_seconds": 5.6e-05,
+      "repeat_call_seconds_median": 7e-06,
+      "repeat_call_seconds_min": 6e-06,
+      "repeat_call_seconds_max": 1.2e-05,
+      "repeats": 7,
+      "repeat_runs": [
+        1.2e-05,
+        8e-06,
+        1.1e-05,
+        7e-06,
+        7e-06,
+        7e-06,
+        6e-06
+      ],
+      "first_over_repeat_ratio": 8.006
+    },
+    {
+      "package": "immunopipe",
+      "desc": "Immunopipe() construction: all processes annotated/registered, no run",
+      "setup_seconds": 0.149461,
+      "status": "ok",
+      "first_call_seconds": 0.031081,
+      "repeat_call_seconds_median": 0.000413,
+      "repeat_call_seconds_min": 0.000392,
+      "repeat_call_seconds_max": 0.000708,
+      "repeats": 7,
+      "repeat_runs": [
+        0.000708,
+        0.000483,
+        0.000427,
+        0.000413,
+        0.000399,
+        0.000392,
+        0.00041
+      ],
+      "first_over_repeat_ratio": 75.349
+    }
+  ]
+}
