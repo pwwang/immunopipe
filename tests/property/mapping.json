@@ -1,0 +1,1106 @@
+{
+ "repo": "immunopipe",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_mcp_properties.py::test_jsonrpc_notifications_never_answered",
+   "invariant": "JSON-RPC/MCP notifications (initialized and every notifications/* method) never receive a response.",
+   "primary_fix": "987e262b60c4c14b3f8ae019b5b121312419bda1",
+   "fix_commits": [
+    "987e262b60c4c14b3f8ae019b5b121312419bda1",
+    "9e8459eff5ba21bc5d4afda9999417f7d8421c11"
+   ],
+   "pre_fix_commit": "41bef14338c0dd1683c87ed5d58778369787d0b3",
+   "demonstrated": "confirmed: FAILED at pre-fix 41bef14338"
+  },
+  {
+   "nodeid": "tests/property/test_mcp_properties.py::test_pipeline_option_type_inference_is_total",
+   "invariant": "Pipeline option type inference is total: it handles any type value (including strings, None, and callables without __name__) and falls back on defaults/choices without raising.",
+   "primary_fix": "987e262b60c4c14b3f8ae019b5b121312419bda1",
+   "fix_commits": [
+    "987e262b60c4c14b3f8ae019b5b121312419bda1"
+   ],
+   "pre_fix_commit": "41bef14338c0dd1683c87ed5d58778369787d0b3",
+   "demonstrated": "confirmed: FAILED at pre-fix 41bef14338"
+  },
+  {
+   "nodeid": "tests/property/test_mcp_properties.py::test_validate_config_rejects_unknown_process_and_env",
+   "invariant": "TOML configuration validation rejects invented process sections and unknown environment variables regardless of key characters.",
+   "primary_fix": "987e262b60c4c14b3f8ae019b5b121312419bda1",
+   "fix_commits": [
+    "987e262b60c4c14b3f8ae019b5b121312419bda1"
+   ],
+   "pre_fix_commit": "41bef14338c0dd1683c87ed5d58778369787d0b3",
+   "demonstrated": "confirmed: FAILED at pre-fix 41bef14338"
+  },
+  {
+   "nodeid": "tests/property/test_mcp_properties.py::test_validate_config_warns_on_misplaced_known_env",
+   "invariant": "A real environment variable placed at process top level stays valid but produces an explicit Warning naming the process and env variable.",
+   "primary_fix": "987e262b60c4c14b3f8ae019b5b121312419bda1",
+   "fix_commits": [
+    "987e262b60c4c14b3f8ae019b5b121312419bda1"
+   ],
+   "pre_fix_commit": "41bef14338c0dd1683c87ed5d58778369787d0b3",
+   "demonstrated": "confirmed: FAILED at pre-fix 41bef14338"
+  },
+  {
+   "nodeid": "tests/property/test_mcp_properties.py::test_torbcellselection_fallback_uses_real_envs",
+   "invariant": "TOrBCellSelection fallback configs only use real process env names and set selector (never an invented cell_type env) for T/B keywords.",
+   "primary_fix": "987e262b60c4c14b3f8ae019b5b121312419bda1",
+   "fix_commits": [
+    "987e262b60c4c14b3f8ae019b5b121312419bda1"
+   ],
+   "pre_fix_commit": "41bef14338c0dd1683c87ed5d58778369787d0b3",
+   "demonstrated": "confirmed: FAILED at pre-fix 41bef14338"
+  },
+  {
+   "nodeid": "tests/property/test_router_properties.py::test_bare_unknown_token_prints_usage",
+   "invariant": "A single unknown positional CLI token prints usage and exits successfully instead of starting the pipeline.",
+   "primary_fix": "6f96f97a069354c607311ad5e8eb367da0f7b156",
+   "fix_commits": [
+    "6f96f97a069354c607311ad5e8eb367da0f7b156"
+   ],
+   "pre_fix_commit": "84450980fc999a20a50d89c0765b09c5c34e8921",
+   "demonstrated": "confirmed: FAILED at pre-fix 84450980fc"
+  },
+  {
+   "nodeid": "tests/property/test_router_properties.py::test_at_config_argument_routes_to_pipeline",
+   "invariant": "An @config argument routes to pipeline main and never prints usage or exits early.",
+   "primary_fix": "8cd484d2c5b4fab99b0ec0d01771cdd76a74ea7a",
+   "fix_commits": [
+    "8cd484d2c5b4fab99b0ec0d01771cdd76a74ea7a"
+   ],
+   "pre_fix_commit": "6f96f97a069354c607311ad5e8eb367da0f7b156",
+   "demonstrated": "confirmed: FAILED at pre-fix 6f96f97a06"
+  },
+  {
+   "nodeid": "tests/property/test_router_properties.py::test_commands_dispatch_with_exact_args",
+   "invariant": "Registered CLI commands (gbatch, mcp, utils, help) dispatch to their handlers with argv[2:] passed through verbatim.",
+   "primary_fix": "767bd00d07677b1a16e23a6ddf36102e1ba6045c",
+   "fix_commits": [
+    "767bd00d07677b1a16e23a6ddf36102e1ba6045c",
+    "84450980fc999a20a50d89c0765b09c5c34e8921"
+   ],
+   "pre_fix_commit": "8cd484d2c5b4fab99b0ec0d01771cdd76a74ea7a",
+   "demonstrated": "confirmed: FAILED at pre-fix 8cd484d2c5"
+  },
+  {
+   "nodeid": "tests/property/test_validate_config_properties.py::test_gbatch_has_vdj_aggregation",
+   "invariant": "In gbatch mode, has_vdj is the boolean OR over SampleInfo and all VDJ-enabling configuration sections.",
+   "primary_fix": "6b0f7c64378f6d689226ebdf69731a834b932670",
+   "fix_commits": [
+    "6b0f7c64378f6d689226ebdf69731a834b932670"
+   ],
+   "pre_fix_commit": "83ba5a576d428f3340ef5048eea457defe72d285",
+   "demonstrated": "confirmed: FAILED at pre-fix 83ba5a576d"
+  },
+  {
+   "nodeid": "tests/property/test_validate_config_properties.py::test_host_version_plugin_warning",
+   "invariant": "The host-version plugin hook warns at pipeline start if and only if IMMUNOPIPE_HOST_VERSION is set and differs from the package version.",
+   "primary_fix": "6d983c23cdb6ba566f6368c5813e1572c0ea71dd",
+   "fix_commits": [
+    "6d983c23cdb6ba566f6368c5813e1572c0ea71dd",
+    "0e637f9ab5746256368a6707b52b3f1f80e80300"
+   ],
+   "pre_fix_commit": "d63f61777244bec7c3208f0b26c9f807c426689b",
+   "demonstrated": "confirmed: FAILED at pre-fix d63f617772"
+  },
+  {
+   "nodeid": "tests/property/test_validate_config_properties.py::test_multiple_sampleinfo_infiles_rejected",
+   "invariant": "Supplying more than one SampleInfo infile is rejected with exit code 1 instead of being accepted or truncated.",
+   "primary_fix": "63fdd75e68baeaa0f025c886ac03be41e01d6f06",
+   "fix_commits": [
+    "63fdd75e68baeaa0f025c886ac03be41e01d6f06"
+   ],
+   "pre_fix_commit": "8c183d48ef41a61d9540cb8ddc3c8666c3a8a675",
+   "demonstrated": "confirmed: FAILED at pre-fix 8c183d48ef"
+  },
+  {
+   "nodeid": "tests/property/test_validate_config_properties.py::test_orphan_seuratclusteringofallcells_rejected",
+   "invariant": "SeuratClusteringOfAllCells without TOrBCellSelection is a fatal configuration error, while adding TOrBCellSelection makes it valid.",
+   "primary_fix": "ae4f4c00735b6eb18ddacc0dba4781a2dac3fb5b",
+   "fix_commits": [
+    "ae4f4c00735b6eb18ddacc0dba4781a2dac3fb5b"
+   ],
+   "pre_fix_commit": "c669237f4c5fb4638bf5f9f2522f5ea09c939dc2",
+   "demonstrated": "confirmed: FAILED at pre-fix c669237f4c"
+  },
+  {
+   "nodeid": "tests/property/test_cli_utils_properties.py::test_cli_utils_resolve_mounted_seurat_paths",
+   "invariant": "Seurat signature outfile paths under /mnt/disks/.cwd resolve relative to the local signature workdir in generated CLI R scripts.",
+   "primary_fix": "110812fa1640cf032373fc421c9d278846018f39",
+   "fix_commits": [
+    "110812fa1640cf032373fc421c9d278846018f39"
+   ],
+   "pre_fix_commit": "4b675e570cfa50b2bd4babdc8ab6d58edeb168af",
+   "demonstrated": "confirmed: FAILED at pre-fix 4b675e570c"
+  },
+  {
+   "nodeid": "tests/property/test_cli_utils_properties.py::test_check_genes_quotes_and_deduplicates",
+   "invariant": "check-genes normalizes inline-comma or file:// gene inputs into a deduplicated R vector with every gene quoted.",
+   "primary_fix": "84450980fc999a20a50d89c0765b09c5c34e8921",
+   "fix_commits": [
+    "84450980fc999a20a50d89c0765b09c5c34e8921"
+   ],
+   "pre_fix_commit": "9e8459eff5ba21bc5d4afda9999417f7d8421c11",
+   "demonstrated": "confirmed: FAILED at pre-fix 9e8459eff5"
+  },
+  {
+   "nodeid": "tests/property/test_cli_utils_properties.py::test_select_markers_generates_deterministic_script",
+   "invariant": "select-markers renders a deterministic R script containing all discovered marker files and the requested top_n/order_by options.",
+   "primary_fix": "da3c72155f20477d258f6701cdfc253affa2c567",
+   "fix_commits": [
+    "da3c72155f20477d258f6701cdfc253affa2c567"
+   ],
+   "pre_fix_commit": "92075837ae1a3debdb1335d70f11b5ed4fc5dfff",
+   "demonstrated": "confirmed: FAILED at pre-fix 92075837ae"
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_inhouse_torbcellselection_defaults",
+   "invariant": "The in-house TOrBCellSelection process exposes valid selector, indicator_genes, ignore_vdj, and positive kmeans.nstart defaults.",
+   "primary_fix": "c10742c4cfad620362e62110f893ae2e261345c4",
+   "fix_commits": [
+    "c10742c4cfad620362e62110f893ae2e261345c4",
+    "23a28b452042823602fea2b8ffe2181be2c9cd61"
+   ],
+   "pre_fix_commit": "ae4f4c00735b6eb18ddacc0dba4781a2dac3fb5b",
+   "demonstrated": "confirmed: FAILED at pre-fix ae4f4c0073"
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_clustermarkers_default_requires_upregulated_significant_markers",
+   "invariant": "ClusterMarkers default sigmarkers requires both statistical significance (p_val_adj threshold) and positive avg_log2FC.",
+   "primary_fix": "d9bfe5f812749c455277a783fa5f369649fe84d6",
+   "fix_commits": [
+    "d9bfe5f812749c455277a783fa5f369649fe84d6"
+   ],
+   "pre_fix_commit": "43a0d7b1225f854cfeec9fc2078ff592e044dd93",
+   "demonstrated": "confirmed: FAILED at pre-fix 43a0d7b122"
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_clustermarkers_case_groups_by_current_identity",
+   "invariant": "The default Cluster case groups by the current cluster identity via group_by=None rather than a hard-coded metadata column.",
+   "primary_fix": "d2aeb41d0bec357d5a3548775be85697e868b8a6",
+   "fix_commits": [
+    "d2aeb41d0bec357d5a3548775be85697e868b8a6"
+   ],
+   "pre_fix_commit": "ac5f0573676746e0f5bd33d8e5bc6e31e2dbf9ae",
+   "demonstrated": "confirmed: FAILED at pre-fix ac5f057367"
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_clustermarkers_allmarker_plots_use_log2fc_heatmap_defaults",
+   "invariant": "ClusterMarkers allmarker_plots defaults are log2FC heatmaps with a positive top-marker select count and a cutoff in [0, 1].",
+   "primary_fix": "f21dab94f51e33f5ade1135c91608e060d6e62a6",
+   "fix_commits": [
+    "f21dab94f51e33f5ade1135c91608e060d6e62a6"
+   ],
+   "pre_fix_commit": "37ac1257a3289a48ff97410b3309139bda3ffaf1",
+   "demonstrated": "confirmed: FAILED at pre-fix 37ac1257a3"
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_sampleinfo_exclude_cols_covers_all_data_path_columns",
+   "invariant": "SampleInfo exclude_cols hides all RNA/TCR/BCR data-path columns (TCRData, BCRData, RNAData).",
+   "primary_fix": "67890a774a852c1b5b69a045433853ed01a5bb62",
+   "fix_commits": [
+    "67890a774a852c1b5b69a045433853ed01a5bb62"
+   ],
+   "pre_fix_commit": "dd1cd690ee7c575f19f2fb2acd5ce24096097929",
+   "demonstrated": "confirmed: FAILED at pre-fix dd1cd690ee"
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_screpcombiningexpression_requires_vdj_before_rna",
+   "invariant": "ScRepCombiningExpression declares VDJ input as its first requirement and RNA input as the second.",
+   "primary_fix": "83ba5a576d428f3340ef5048eea457defe72d285",
+   "fix_commits": [
+    "83ba5a576d428f3340ef5048eea457defe72d285"
+   ],
+   "pre_fix_commit": "767bd00d07677b1a16e23a6ddf36102e1ba6045c",
+   "demonstrated": "confirmed: FAILED at pre-fix 767bd00d07"
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_pipeline_desc_includes_version",
+   "invariant": "The pipeline description includes the current immunopipe version string.",
+   "primary_fix": "33f0ca35c20c25b07df8760fec92394a4469f8a5",
+   "fix_commits": [
+    "33f0ca35c20c25b07df8760fec92394a4469f8a5"
+   ],
+   "pre_fix_commit": "393b4997af44cce094c8120557c62bdb53d418a8",
+   "demonstrated": "confirmed: FAILED at pre-fix 393b4997af"
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_processes_module_imports_without_config",
+   "invariant": "Importing immunopipe.processes works when no --config argument is supplied.",
+   "primary_fix": "656ee52b7cb875a37804df981dbb19a5b0655df8",
+   "fix_commits": [
+    "656ee52b7cb875a37804df981dbb19a5b0655df8"
+   ],
+   "pre_fix_commit": "be25591070c54beba24416b4c89f1db901e3f8e8",
+   "demonstrated": "confirmed: FAILED at pre-fix be25591070"
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_gbatch_daemon_logs_version_on_show_versions",
+   "invariant": "The gbatch daemon version-reporting hook logs the current immunopipe version before delegating to its base implementation.",
+   "primary_fix": "37ac1257a3289a48ff97410b3309139bda3ffaf1",
+   "fix_commits": [
+    "37ac1257a3289a48ff97410b3309139bda3ffaf1"
+   ],
+   "pre_fix_commit": "eef404e09596250934abd747d160362b62b40a4b",
+   "demonstrated": "confirmed: FAILED at pre-fix eef404e095"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "7f0251a5d17a01aad3af202e924a094762972a28",
+   "date": "2026-11-23",
+   "subject": "2.7.1 (#100)",
+   "module": "docker/patch_scanpy_umap06.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docker image patch script and version bump only - no package runtime change"
+  },
+  {
+   "sha": "05f9f820a45421c98317e277c848e683c5c973c3",
+   "date": "2026-11-16",
+   "subject": "2.7.0 (#99)",
+   "module": "immunopipe/inhouse.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/docstrings and docker image patch only - no package runtime change"
+  },
+  {
+   "sha": "987e262b60c4c14b3f8ae019b5b121312419bda1",
+   "date": "2026-09-29",
+   "subject": "2.6.2 (#98)",
+   "module": "immunopipe/mcp/toml_generator.py",
+   "kind": "code",
+   "test": "tests/property/test_mcp_properties.py::test_validate_config_rejects_unknown_process_and_env",
+   "reason": ""
+  },
+  {
+   "sha": "41bef14338c0dd1683c87ed5d58778369787d0b3",
+   "date": "2026-09-19",
+   "subject": "2.6.1 (#97)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/docstrings and dependency bumps only - no runtime change"
+  },
+  {
+   "sha": "da3c72155f20477d258f6701cdfc253affa2c567",
+   "date": "2026-09-07",
+   "subject": "2.6.0 (#96)",
+   "module": "immunopipe/cli_utils/select_markers.py",
+   "kind": "code",
+   "test": "tests/property/test_cli_utils_properties.py::test_select_markers_generates_deterministic_script",
+   "reason": ""
+  },
+  {
+   "sha": "92075837ae1a3debdb1335d70f11b5ed4fc5dfff",
+   "date": "2026-07-01",
+   "subject": "2.5.4 (#95)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "6d983c23cdb6ba566f6368c5813e1572c0ea71dd",
+   "date": "2026-05-19",
+   "subject": "2.5.3 (#94)",
+   "module": "immunopipe/validate_config.py",
+   "kind": "code",
+   "test": "tests/property/test_validate_config_properties.py::test_host_version_plugin_warning",
+   "reason": ""
+  },
+  {
+   "sha": "d63f61777244bec7c3208f0b26c9f807c426689b",
+   "date": "2026-04-29",
+   "subject": "2.5.2 (#93)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "2b29589fc2e7449ecf935b3a7a8a0588c9dd0161",
+   "date": "2026-04-27",
+   "subject": "2.5.1 (#92)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "0e637f9ab5746256368a6707b52b3f1f80e80300",
+   "date": "2026-04-22",
+   "subject": "2.5.0 (#91)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": "tests/property/test_validate_config_properties.py::test_host_version_plugin_warning",
+   "reason": ""
+  },
+  {
+   "sha": "eee3f2497ffcfbe9ad56619357a3b87ff6b3bebc",
+   "date": "2026-03-30",
+   "subject": "2.4.4 (#90)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "1a7c069932aa0a34e0c2945ffdc047cb9fdd558a",
+   "date": "2026-03-10",
+   "subject": "2.4.3 (#89)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "e47c072e7a4d04e0d73399f82d310bbeaaa10c1c",
+   "date": "2026-02-24",
+   "subject": "2.4.2 (#88)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "11cd7393b8ca51443dfdddf843a53eaf64bd84a4",
+   "date": "2026-02-17",
+   "subject": "2.4.1 (#87)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "f21dab94f51e33f5ade1135c91608e060d6e62a6",
+   "date": "2026-02-15",
+   "subject": "2.4.0 (#86)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": "tests/property/test_process_metadata_properties.py::test_clustermarkers_allmarker_plots_use_log2fc_heatmap_defaults",
+   "reason": ""
+  },
+  {
+   "sha": "37ac1257a3289a48ff97410b3309139bda3ffaf1",
+   "date": "2026-02-12",
+   "subject": "2.3.3 (#84)",
+   "module": "immunopipe/gbatch.py",
+   "kind": "code",
+   "test": "tests/property/test_process_metadata_properties.py::test_gbatch_daemon_logs_version_on_show_versions",
+   "reason": ""
+  },
+  {
+   "sha": "eef404e09596250934abd747d160362b62b40a4b",
+   "date": "2026-01-20",
+   "subject": "2.3.2 (#82)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/skills, dependencies, and version bump only - no runtime change"
+  },
+  {
+   "sha": "0190cf45282b9facb34e3042b7b0c0f64fdcbac1",
+   "date": "2026-01-17",
+   "subject": "2.3.1 (#81)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs and dependencies with version bump only - no runtime change"
+  },
+  {
+   "sha": "fbe5b8ab2ed6be8c6fef7aeef3b9d283112d3c98",
+   "date": "2026-01-07",
+   "subject": "2.3.0 (#80)",
+   "module": "immunopipe/gbatch.py",
+   "kind": "code",
+   "test": null,
+   "reason": "dependency migration (yunpath to panpath) and async cli-gbatch API updates - cloud/gbatch runtime unavailable; process file change is formatting only"
+  },
+  {
+   "sha": "110812fa1640cf032373fc421c9d278846018f39",
+   "date": "2025-12-16",
+   "subject": "2.2.2 (#79)",
+   "module": "immunopipe/cli_utils/check_dim.py",
+   "kind": "code",
+   "test": "tests/property/test_cli_utils_properties.py::test_cli_utils_resolve_mounted_seurat_paths",
+   "reason": ""
+  },
+  {
+   "sha": "4b675e570cfa50b2bd4babdc8ab6d58edeb168af",
+   "date": "2025-12-03",
+   "subject": "2.2.1 (#78)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "process docstring removal and version bump only - no runtime change"
+  },
+  {
+   "sha": "d2aeb41d0bec357d5a3548775be85697e868b8a6",
+   "date": "2025-11-16",
+   "subject": "2.2.0 (#77)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": "tests/property/test_process_metadata_properties.py::test_clustermarkers_case_groups_by_current_identity",
+   "reason": ""
+  },
+  {
+   "sha": "ac5f0573676746e0f5bd33d8e5bc6e31e2dbf9ae",
+   "date": "2025-11-05",
+   "subject": "2.1.3 (#76)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/docstrings and test configurations only - no runtime logic change"
+  },
+  {
+   "sha": "6b0f7c64378f6d689226ebdf69731a834b932670",
+   "date": "2025-10-31",
+   "subject": "2.1.2 (#75)",
+   "module": "immunopipe/validate_config.py",
+   "kind": "code",
+   "test": "tests/property/test_validate_config_properties.py::test_gbatch_has_vdj_aggregation",
+   "reason": ""
+  },
+  {
+   "sha": "83ba5a576d428f3340ef5048eea457defe72d285",
+   "date": "2025-10-29",
+   "subject": "2.1.1 (#74)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": "tests/property/test_process_metadata_properties.py::test_screpcombiningexpression_requires_vdj_before_rna",
+   "reason": ""
+  },
+  {
+   "sha": "767bd00d07677b1a16e23a6ddf36102e1ba6045c",
+   "date": "2025-10-29",
+   "subject": "2.1.0 (#73)",
+   "module": "immunopipe/cli_help.py",
+   "kind": "code",
+   "test": "tests/property/test_router_properties.py::test_commands_dispatch_with_exact_args",
+   "reason": ""
+  },
+  {
+   "sha": "8cd484d2c5b4fab99b0ec0d01771cdd76a74ea7a",
+   "date": "2025-10-13",
+   "subject": "2.0.3 (#72)",
+   "module": "immunopipe/router.py",
+   "kind": "code",
+   "test": "tests/property/test_router_properties.py::test_at_config_argument_routes_to_pipeline",
+   "reason": ""
+  },
+  {
+   "sha": "6f96f97a069354c607311ad5e8eb367da0f7b156",
+   "date": "2025-09-30",
+   "subject": "2.0.2 (#71)",
+   "module": "immunopipe/router.py",
+   "kind": "code",
+   "test": "tests/property/test_router_properties.py::test_bare_unknown_token_prints_usage",
+   "reason": ""
+  },
+  {
+   "sha": "84450980fc999a20a50d89c0765b09c5c34e8921",
+   "date": "2025-09-24",
+   "subject": "2.0.1 (#70)",
+   "module": "immunopipe/cli_utils/check_genes.py",
+   "kind": "code",
+   "test": "tests/property/test_cli_utils_properties.py::test_check_genes_quotes_and_deduplicates",
+   "reason": ""
+  },
+  {
+   "sha": "9e8459eff5ba21bc5d4afda9999417f7d8421c11",
+   "date": "2025-09-04",
+   "subject": "2.0.0 (#69)",
+   "module": "immunopipe/mcp/mcp_server.py",
+   "kind": "code",
+   "test": "tests/property/test_mcp_properties.py::test_jsonrpc_notifications_never_answered",
+   "reason": ""
+  },
+  {
+   "sha": "351bd817d7eba401071941ac925228b5bab5643e",
+   "date": "2025-02-16",
+   "subject": "1.4.4 (#68)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "db7c87c08d11aa02b4664dbd4b082d81fdb3423f",
+   "date": "2024-08-07",
+   "subject": "1.4.3 (#66)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "c8fe8655a06f36dfd8ca60db83e741f1cb9db72e",
+   "date": "2024-07-27",
+   "subject": "1.4.2 (#65)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "4ecc3148b75ee9506c9dc1c984ba9f4eee2e0a03",
+   "date": "2024-07-26",
+   "subject": "1.4.1 (#64)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "5f3f597b9d47132bb9b4739b19d9a9a47e688a0f",
+   "date": "2024-07-26",
+   "subject": "1.4.0 (#63)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "971a431ccb6e11824db4dbe7b5d1b05a8b19b426",
+   "date": "2024-05-17",
+   "subject": "1.3.9 (#62)",
+   "module": "immunopipe/inhouse.py",
+   "kind": "code",
+   "test": null,
+   "reason": "inhouse process docstring update and version bump only - no runtime change"
+  },
+  {
+   "sha": "f7796bd8b7e06724965023ea0b4c3d23b243ee26",
+   "date": "2024-05-10",
+   "subject": "1.3.6 (#60)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "tests/CI, dependency updates, and version bump only - no runtime change"
+  },
+  {
+   "sha": "d3715d188b2b6c70c8bdfc04eb4ba4e4e16a6559",
+   "date": "2024-04-17",
+   "subject": "ci: fix deploy workflow (#59)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow only"
+  },
+  {
+   "sha": "9f6a13d029a01830d30f31466673ffa0455b6f8b",
+   "date": "2024-04-17",
+   "subject": "1.3.5 (#58)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "CI workflow and version bump only - no runtime change"
+  },
+  {
+   "sha": "0b7379b76a43435fbdd46bf2601c8171eb562904",
+   "date": "2024-04-16",
+   "subject": "1.3.5-pre1 (#55)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "test output URL constant, docs/CI, and version bump only - no runtime logic change"
+  },
+  {
+   "sha": "b9b34b18c1630856352f58d9cdec49d19faf7839",
+   "date": "2024-04-08",
+   "subject": "1.3.4-post1 (#54)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/test configurations and version bump only - no runtime logic change"
+  },
+  {
+   "sha": "5a4ba08de87fe1099e9fdc75c1cd6894dddfd134",
+   "date": "2024-04-03",
+   "subject": "1.3.4 (#53)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "96f103abbd71f81bda852686f5391407cbdf9730",
+   "date": "2024-04-02",
+   "subject": "1.3.3 (#51)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "tests/docs/dependencies and version bump only - no runtime change"
+  },
+  {
+   "sha": "c4156664f6eefae296c882cd395c57c12f333433",
+   "date": "2024-03-19",
+   "subject": "1.3.2 (#49)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "R/conda runtime unavailable (legacy prefix_group marker-case option later superseded in 2.x)"
+  },
+  {
+   "sha": "a0262b212b536803949e6e6de671bc5afe7acb86",
+   "date": "2024-03-05",
+   "subject": "1.3.1 (#47)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/dependencies and version bump only - no runtime change"
+  },
+  {
+   "sha": "8fb84822dcaaebb8cbdd4be001fbb1755168f8c1",
+   "date": "2024-02-20",
+   "subject": "0.13.0 (#45)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "bde4624d6fa80849c56d5ef41fa6037bdb44419f",
+   "date": "2024-01-17",
+   "subject": "1.2.0-post (#44)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "dependencies and version bump only"
+  },
+  {
+   "sha": "d8478aff8d04840c4634341bbb3b787b36da34a4",
+   "date": "2024-01-17",
+   "subject": "1.2.0 (#43)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/dependencies and version bump only - no runtime change"
+  },
+  {
+   "sha": "0e4e4d5bb3cf6e753f8516abd14eeac9bb372aa6",
+   "date": "2024-01-15",
+   "subject": "1.1.1 (#42)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "dependencies and version bump only - no runtime change"
+  },
+  {
+   "sha": "9aec7d17675aa4f4d8f6de9c935cb96bee4932c9",
+   "date": "2024-01-14",
+   "subject": "1.1.0 (#41)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/dependencies and version bump only - no runtime change"
+  },
+  {
+   "sha": "109dc8d3b77dcbc2580da479e2353b8d93b1b93d",
+   "date": "2024-01-07",
+   "subject": "1.0.5 (#39)",
+   "module": "immunopipe/inhouse.py",
+   "kind": "code",
+   "test": null,
+   "reason": "R/conda runtime unavailable (R indicator-gene column fix; Python change is docstring only)"
+  },
+  {
+   "sha": "313fb788f35dd75f722a0462481fb59108c9f531",
+   "date": "2024-01-06",
+   "subject": "1.0.4 (#38)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "63fdd75e68baeaa0f025c886ac03be41e01d6f06",
+   "date": "2024-01-06",
+   "subject": "1.0.3 (#37)",
+   "module": "immunopipe/validate_config.py",
+   "kind": "code",
+   "test": "tests/property/test_validate_config_properties.py::test_multiple_sampleinfo_infiles_rejected",
+   "reason": ""
+  },
+  {
+   "sha": "8c183d48ef41a61d9540cb8ddc3c8666c3a8a675",
+   "date": "2024-01-05",
+   "subject": "1.0.2 (#36)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "conda/dependency, docs, and version bump only - no runtime change"
+  },
+  {
+   "sha": "c10742c4cfad620362e62110f893ae2e261345c4",
+   "date": "2024-01-03",
+   "subject": "1.0.1 (#32)",
+   "module": "immunopipe/inhouse.py",
+   "kind": "code",
+   "test": "tests/property/test_process_metadata_properties.py::test_inhouse_torbcellselection_defaults",
+   "reason": ""
+  },
+  {
+   "sha": "ae4f4c00735b6eb18ddacc0dba4781a2dac3fb5b",
+   "date": "2024-01-01",
+   "subject": "1.0.0 (#31)",
+   "module": "immunopipe/validate_config.py",
+   "kind": "code",
+   "test": "tests/property/test_validate_config_properties.py::test_orphan_seuratclusteringofallcells_rejected",
+   "reason": ""
+  },
+  {
+   "sha": "c669237f4c5fb4638bf5f9f2522f5ea09c939dc2",
+   "date": "2023-12-16",
+   "subject": "0.11.2 (#30)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs and version bump only - no runtime change"
+  },
+  {
+   "sha": "0443f37a478ee82ed6d21496d88cdcc21e4f044a",
+   "date": "2023-12-16",
+   "subject": "deps: bump biopipen to 0.22.8 (#29)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "dependency bump only"
+  },
+  {
+   "sha": "376172135a69c70e38797479ff18f69de83fcf7b",
+   "date": "2023-12-15",
+   "subject": "0.11.1 (#28)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/metadata annotations and legacy process wiring later superseded - R/conda runtime unavailable"
+  },
+  {
+   "sha": "ab19aac98ff5e5063c00aff374d03a5d64258d68",
+   "date": "2023-12-08",
+   "subject": "0.11.0 (#27)",
+   "module": "immunopipe/inhouse.py",
+   "kind": "code",
+   "test": null,
+   "reason": "R/conda runtime unavailable (R script/report rewrite and legacy process renames)"
+  },
+  {
+   "sha": "33f0ca35c20c25b07df8760fec92394a4469f8a5",
+   "date": "2023-11-22",
+   "subject": "0.10.1 (#26)",
+   "module": "immunopipe/pipeline.py",
+   "kind": "code",
+   "test": "tests/property/test_process_metadata_properties.py::test_pipeline_desc_includes_version",
+   "reason": ""
+  },
+  {
+   "sha": "393b4997af44cce094c8120557c62bdb53d418a8",
+   "date": "2023-11-20",
+   "subject": "0.10.0 (#25)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "R/conda runtime unavailable (legacy Immunarch process wiring later removed in 2.0.0)"
+  },
+  {
+   "sha": "d9bfe5f812749c455277a783fa5f369649fe84d6",
+   "date": "2023-10-27",
+   "subject": "\ud83d\udd16 0.9.3 (#21)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": "tests/property/test_process_metadata_properties.py::test_clustermarkers_default_requires_upregulated_significant_markers",
+   "reason": ""
+  },
+  {
+   "sha": "43a0d7b1225f854cfeec9fc2078ff592e044dd93",
+   "date": "2023-10-26",
+   "subject": "\ud83d\udd16 0.9.2 (#20)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "R/conda runtime unavailable (CloneResidency process later removed in 2.0.0)"
+  },
+  {
+   "sha": "6d0ed0aa709a26f31713e48bab3db53f94f45008",
+   "date": "2023-10-22",
+   "subject": "\ud83d\udd16 0.9.1 (#19)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "docs/docstring and dependencies only - no runtime change"
+  },
+  {
+   "sha": "23a28b452042823602fea2b8ffe2181be2c9cd61",
+   "date": "2023-10-22",
+   "subject": "\ud83d\udd16 0.9.0 (#18)",
+   "module": "immunopipe/inhouse.py",
+   "kind": "code",
+   "test": "tests/property/test_process_metadata_properties.py::test_inhouse_torbcellselection_defaults",
+   "reason": ""
+  },
+  {
+   "sha": "7adab4c94fef9cd43f8a12004f6b41e4c4b55cff",
+   "date": "2023-10-13",
+   "subject": "\ud83d\udd16 0.8.3 (#10)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "R/conda runtime unavailable (report/process ordering and report options)"
+  },
+  {
+   "sha": "c268c193ac08d4b633b4326120e672ae79c72e42",
+   "date": "2023-10-11",
+   "subject": "\ud83d\udd16 0.8.2 (#8)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "54eac2fd6d800b09da791e8c34aa33118d83547b",
+   "date": "2023-10-11",
+   "subject": "\ud83d\udd16 0.8.1 (#7)",
+   "module": "immunopipe/version.py",
+   "kind": "code",
+   "test": null,
+   "reason": "version bump only - no runtime change"
+  },
+  {
+   "sha": "cc965b80f8c2d3c998509e8d974d5c14f8953674",
+   "date": "2023-10-11",
+   "subject": "\ud83d\udd16 0.8.0 (#6)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "R/conda runtime unavailable (TESSA process and R report definitions added)"
+  },
+  {
+   "sha": "67890a774a852c1b5b69a045433853ed01a5bb62",
+   "date": "2023-09-28",
+   "subject": "\ud83d\udd16 0.7.0 (#5)",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": "tests/property/test_process_metadata_properties.py::test_sampleinfo_exclude_cols_covers_all_data_path_columns",
+   "reason": ""
+  },
+  {
+   "sha": "d2608a7594f985a04efd0affe7445c9821141c51",
+   "date": "2023-09-12",
+   "subject": "\ud83d\udcdd Fix links in docs",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only"
+  },
+  {
+   "sha": "321254c0d3cf2f3a7befe488938a046bd1f15986",
+   "date": "2023-09-10",
+   "subject": "\ud83d\udc9a Fix docs building in CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI/docs build only"
+  },
+  {
+   "sha": "c71e28831dc251c3a6aa38cab693b992062cb085",
+   "date": "2023-08-01",
+   "subject": "Fix flowchart url [wip]",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs flowchart URL only"
+  },
+  {
+   "sha": "1cc69fd4a59748b3c00ba678ecb8d4e0c7a23c55",
+   "date": "2023-06-27",
+   "subject": "\ud83d\ude91 Fix entry.sh for docker",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docker entrypoint script only"
+  },
+  {
+   "sha": "1b8489ad2291c8c45ab2e3effbe991070ed31114",
+   "date": "2023-06-27",
+   "subject": "\ud83d\udc1b Fix Dockerfile",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "Dockerfile only"
+  },
+  {
+   "sha": "98a839d133ad40656bd6915d3b08fb6172a7b170",
+   "date": "2023-06-27",
+   "subject": "\ud83d\udc9a Fix CI",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI configuration only"
+  },
+  {
+   "sha": "d88bf4e68970df779d70d3213cf900778f4ce721",
+   "date": "2022-12-11",
+   "subject": "\ud83d\udc9a Fix docker building",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docker build configuration only"
+  },
+  {
+   "sha": "a3b0803c237d618b482e6d732af756d0c1721901",
+   "date": "2022-12-10",
+   "subject": "\ud83d\udc9a Try fixing docker building",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docker build configuration only"
+  },
+  {
+   "sha": "94f391728040096bf6c53b8cd93df12cbfb5b58d",
+   "date": "2022-12-10",
+   "subject": "\ud83d\udc9a Try fixing docker building",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docker build configuration only"
+  },
+  {
+   "sha": "badaf16ab567adddf7da0b59378d94ecd193d12f",
+   "date": "2022-12-10",
+   "subject": "\ud83d\udc9a Try fixing docker building",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docker build configuration only"
+  },
+  {
+   "sha": "46080d6b24f388644275b273b53c9c842ff0670f",
+   "date": "2022-12-10",
+   "subject": "\ud83d\udc9a Try fixing docker building",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docker build configuration only"
+  },
+  {
+   "sha": "04ed70248c0f482355f9757128908c2b44a26e1b",
+   "date": "2022-12-10",
+   "subject": "\ud83d\udc9a Try fixing docker building",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docker build configuration only"
+  },
+  {
+   "sha": "656ee52b7cb875a37804df981dbb19a5b0655df8",
+   "date": "2022-09-28",
+   "subject": "\ud83d\udc1b [0.3.0] Fix error when --config not passed",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": "tests/property/test_process_metadata_properties.py::test_processes_module_imports_without_config",
+   "reason": ""
+  },
+  {
+   "sha": "be25591070c54beba24416b4c89f1db901e3f8e8",
+   "date": "2022-09-28",
+   "subject": "\ud83d\udea8 [0.3.0] Fix linting issues",
+   "module": "immunopipe/processes.py",
+   "kind": "code",
+   "test": null,
+   "reason": "typing/lint/style only - no runtime change"
+  },
+  {
+   "sha": "fc872931ac45048f393f9f8a2172bf9580637c42",
+   "date": "2022-08-13",
+   "subject": "\ud83d\udc9a Use conda channel pwwang for bioconductor-genomeinfodbdata for fix (bioconda/bioconda-recipes#31349)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "conda environment dependency only"
+  },
+  {
+   "sha": "edef0e26ccfdeb08d0ee82bd7e79a6cc15090de3",
+   "date": "2022-08-11",
+   "subject": "\u2b06\ufe0f Upgrade biopipen to 0.4.7 to fix SeuratPreparing",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "dependency version bump only"
+  },
+  {
+   "sha": "c6015a8b4adf140e38b9289aac512a9d07a66b53",
+   "date": "2022-08-09",
+   "subject": "\ud83d\udcdd Fix docs (0.2.1)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only"
+  },
+  {
+   "sha": "4121f4fdb49723b07e4530230b7c2d15b4cf3135",
+   "date": "2022-07-06",
+   "subject": "\ud83d\udc1b Fix CloneHeterogeneity when only 1 row in continency table",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "R/conda runtime unavailable (CloneHeterogeneity contingency-table fix)"
+  },
+  {
+   "sha": "31e70442be52a3bacf42e89daad3435994ccd3e6",
+   "date": "2022-06-01",
+   "subject": "\ud83d\udcdd Update docs to fix #1",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only"
+  },
+  {
+   "sha": "d4cf716117a4439d37576303bc71f571ba96937d",
+   "date": "2022-06-01",
+   "subject": "\ud83d\udc9a Try fix pip in environment.yml",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "conda/CI environment only"
+  },
+  {
+   "sha": "2c1e2f9f199fd1f0606b515c3fa17e23c30fccbd",
+   "date": "2022-05-15",
+   "subject": "\ud83d\udc9a Try fixing ci docker",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI/docker build only"
+  },
+  {
+   "sha": "00778ba9fbe4a5d8eec7b28b73bb20e4d73f872b",
+   "date": "2022-05-15",
+   "subject": "\ud83d\udc9a Fix ci build",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI build configuration only"
+  },
+  {
+   "sha": "02da41a5322adea91e18b61e7bfa722c10a2372e",
+   "date": "2022-05-15",
+   "subject": "\ud83d\udc9a Fix ci build",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI build configuration only"
+  },
+  {
+   "sha": "5f3e5b7ec23a77935730b8cc5eddb10eb9e0ed31",
+   "date": "2021-11-30",
+   "subject": "Fix group file handling in RadarPlots",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "R/conda runtime unavailable (RadarPlots group-file handling fix)"
+  }
+ ]
+}

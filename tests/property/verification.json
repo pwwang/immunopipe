@@ -1,0 +1,229 @@
+{
+ "repo": "immunopipe",
+ "suite": {
+  "rc": 0,
+  "wall_s": 2.42,
+  "tail": "........................                                                 [100%]\n============================= slowest 5 durations ==============================\n0.61s call     tests/property/test_process_metadata_properties.py::test_processes_module_imports_without_config\n0.57s call     tests/property/test_cli_utils_properties.py::test_cli_utils_resolve_mounted_seurat_paths\n0.42s call     tests/property/test_mcp_properties.py::test_validate_config_rejects_unknown_process_and_env\n0.04s call     tests/property/test_cli_utils_properties.py::test_check_genes_quotes_and_deduplicates\n0.03s call     tests/property/test_mcp_properties.py::test_jsonrpc_notifications_never_answered\n24 passed in 1.98s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_mcp_properties.py::test_jsonrpc_notifications_never_answered",
+   "pre_fix_commit": "41bef14338c0dd1683c87ed5d58778369787d0b3",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.0,
+   "tail": "ated value\nE   )\nE   Explanation:\nE       These lines were always and only run by failing test cases:\nE           /home/pwwang/github/.opt-run/property/prefix/immunopipe-41bef14338/immunopipe/mcp/mcp_server.py:98\nE           /home/pwwang/github/.opt-run/property/prefix/immunopipe-41bef14338/tests/property/test_mcp_properties.py:28\n=========================== short test summary info ============================\nFAILED tests/property/test_mcp_properties.py::test_jsonrpc_notifications_never_answered\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.53s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_mcp_properties.py::test_pipeline_option_type_inference_is_total",
+   "pre_fix_commit": "41bef14338c0dd1683c87ed5d58778369787d0b3",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.6,
+   "tail": "               ^^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute '__name__'. Did you mean: '__ne__'?\nE   Failing test case: test_pipeline_option_type_inference_is_total(\nE       option_type=None,\nE       default=None,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_mcp_properties.py::test_pipeline_option_type_inference_is_total\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.23s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_mcp_properties.py::test_validate_config_rejects_unknown_process_and_env",
+   "pre_fix_commit": "41bef14338c0dd1683c87ed5d58778369787d0b3",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.5,
+   "tail": "E   assert True is False\nE   Failing test case: test_validate_config_rejects_unknown_process_and_env(\nE       # The test always failed when commented parts were varied together.\nE       proc='NotAProcess_',  # or any other generated value\nE       env='bogus_env_',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_mcp_properties.py::test_validate_config_rejects_unknown_process_and_env\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.08s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_mcp_properties.py::test_validate_config_warns_on_misplaced_known_env",
+   "pre_fix_commit": "41bef14338c0dd1683c87ed5d58778369787d0b3",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.2,
+   "tail": "cals>.<genexpr> at 0x7e9bb5b57680>)\nE   Failing test case: test_validate_config_warns_on_misplaced_known_env(\nE       # The test always failed when commented parts were varied together.\nE       placement=('SeuratPreparing', 'min_cells'),  # or any other generated value\nE       value=0,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_mcp_properties.py::test_validate_config_warns_on_misplaced_known_env\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.83s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_mcp_properties.py::test_torbcellselection_fallback_uses_real_envs",
+   "pre_fix_commit": "41bef14338c0dd1683c87ed5d58778369787d0b3",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.7,
+   "tail": "E       # The test always failed when commented parts were varied together.\nE       keyword='tcr',  # or any other generated value\nE       prefix='',  # or any other generated value\nE       suffix='',  # or any other generated value\nE       selector='0',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_mcp_properties.py::test_torbcellselection_fallback_uses_real_envs\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.19s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_router_properties.py::test_bare_unknown_token_prints_usage",
+   "pre_fix_commit": "84450980fc999a20a50d89c0765b09c5c34e8921",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "opipe/.venv/lib/python3.12/site-packages/biopipen/ns/tcr.py)\nE   Failing test case: test_bare_unknown_token_prints_usage(\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7d5d9f7a7f80>,\nE       capsys=<_pytest.capture.CaptureFixture object at 0x7d5d9f7a7f50>,\nE       token='zz-',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_router_properties.py::test_bare_unknown_token_prints_usage\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.52s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_router_properties.py::test_at_config_argument_routes_to_pipeline",
+   "pre_fix_commit": "6f96f97a069354c607311ad5e8eb367da0f7b156",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "'TCRClustering' from 'biopipen.ns.tcr' (/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/biopipen/ns/tcr.py)\nE   Failing test case: test_at_config_argument_routes_to_pipeline(\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x729fa21a6270>,\nE       name='0',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_router_properties.py::test_at_config_argument_routes_to_pipeline\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.52s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_router_properties.py::test_commands_dispatch_with_exact_args",
+   "pre_fix_commit": "8cd484d2c5b4fab99b0ec0d01771cdd76a74ea7a",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "E   Failing test case: test_commands_dispatch_with_exact_args(\nE       # The test always failed when commented parts were varied together.\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x75512270fc20>,\nE       command='gbatch',  # or any other generated value\nE       extra=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_router_properties.py::test_commands_dispatch_with_exact_args\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.62s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_validate_config_properties.py::test_gbatch_has_vdj_aggregation",
+   "pre_fix_commit": "83ba5a576d428f3340ef5048eea457defe72d285",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.7,
+   "tail": "mport name 'TCRClustering' from 'biopipen.ns.tcr' (/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/biopipen/ns/tcr.py)\nE   Failing test case: test_gbatch_has_vdj_aggregation(\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x74198822e720>,\nE       keys=set(),  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_validate_config_properties.py::test_gbatch_has_vdj_aggregation\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.48s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_validate_config_properties.py::test_host_version_plugin_warning",
+   "pre_fix_commit": "d63f61777244bec7c3208f0b26c9f807c426689b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.0,
+   "tail": "    ^^^^^^^^^^^^^^^^^^^^^^\nE   AttributeError: module 'immunopipe.validate_config' has no attribute '_check_host_version'\nE   Failing test case: test_host_version_plugin_warning(\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7cc7342520f0>,\nE       host=None,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_validate_config_properties.py::test_host_version_plugin_warning\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.72s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_validate_config_properties.py::test_multiple_sampleinfo_infiles_rejected",
+   "pre_fix_commit": "8c183d48ef41a61d9540cb8ddc3c8666c3a8a675",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.1,
+   "tail": "rom 'biopipen.ns.tcr' (/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/biopipen/ns/tcr.py)\nE   Failing test case: test_multiple_sampleinfo_infiles_rejected(\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7287a6467dd0>,\nE       infiles=['0', '0'],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_validate_config_properties.py::test_multiple_sampleinfo_infiles_rejected\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.82s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_validate_config_properties.py::test_orphan_seuratclusteringofallcells_rejected",
+   "pre_fix_commit": "c669237f4c5fb4638bf5f9f2522f5ea09c939dc2",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "rphan_seuratclusteringofallcells_rejected(\nE       # The test always failed when commented parts were varied together.\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x766bd9bdbe30>,\nE       has_selector=False,  # or any other generated value\nE       extra={},  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_validate_config_properties.py::test_orphan_seuratclusteringofallcells_rejected\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.65s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_cli_utils_properties.py::test_cli_utils_resolve_mounted_seurat_paths",
+   "pre_fix_commit": "4b675e570cfa50b2bd4babdc8ab6d58edeb168af",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.2,
+   "tail": "odule named 'yunpath'\nE   Failing test case: test_cli_utils_resolve_mounted_seurat_paths(\nE       tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-422/test_cli_utils_resolve_mounted0'),\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7bd49ca4d220>,\nE       parts=['0'],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_cli_utils_properties.py::test_cli_utils_resolve_mounted_seurat_paths\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.90s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_cli_utils_properties.py::test_check_genes_quotes_and_deduplicates",
+   "pre_fix_commit": "9e8459eff5ba21bc5d4afda9999417f7d8421c11",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "n commented parts were varied together.\nE       tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-423/test_check_genes_quotes_and_de0'),\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7720d9a47fe0>,\nE       use_file=False,  # or any other generated value\nE       genes=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_cli_utils_properties.py::test_check_genes_quotes_and_deduplicates\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.64s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_cli_utils_properties.py::test_select_markers_generates_deterministic_script",
+   "pre_fix_commit": "92075837ae1a3debdb1335d70f11b5ed4fc5dfff",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.3,
+   "tail": "nted parts were varied together.\nE       tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-424/test_select_markers_generates_0'),\nE       monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7a3adad9b0b0>,\nE       top_n=1,  # or any other generated value\nE       order_by='0',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_cli_utils_properties.py::test_select_markers_generates_deterministic_script\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.90s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_inhouse_torbcellselection_defaults",
+   "pre_fix_commit": "ae4f4c00735b6eb18ddacc0dba4781a2dac3fb5b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.7,
+   "tail": "^^^^^^^^^\nimmunopipe/pipeline.py:8: in <module>\n    from .processes import SampleInfo\nimmunopipe/processes.py:10: in <module>\n    from biopipen.ns.tcr import (\nE   ImportError: cannot import name 'TCRClustering' from 'biopipen.ns.tcr' (/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/biopipen/ns/tcr.py)\n=========================== short test summary info ============================\nFAILED tests/property/test_process_metadata_properties.py::test_inhouse_torbcellselection_defaults\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.46s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_clustermarkers_default_requires_upregulated_significant_markers",
+   "pre_fix_commit": "43a0d7b1225f854cfeec9fc2078ff592e044dd93",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.7,
+   "tail": ".py:8: in <module>\n    from .processes import SampleInfo\nimmunopipe/processes.py:12: in <module>\n    from biopipen.ns.tcr import (\nE   ImportError: cannot import name 'TCRClustering' from 'biopipen.ns.tcr' (/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/biopipen/ns/tcr.py)\n=========================== short test summary info ============================\nFAILED tests/property/test_process_metadata_properties.py::test_clustermarkers_default_requires_upregulated_significant_markers\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.49s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_clustermarkers_case_groups_by_current_identity",
+   "pre_fix_commit": "ac5f0573676746e0f5bd33d8e5bc6e31e2dbf9ae",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.5,
+   "tail": "ipe/pipeline.py:8: in <module>\n    from .processes import start_processes\nimmunopipe/processes.py:14: in <module>\n    from biopipen.ns.tcr import (\nE   ImportError: cannot import name 'TCRClustering' from 'biopipen.ns.tcr' (/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/biopipen/ns/tcr.py)\n=========================== short test summary info ============================\nFAILED tests/property/test_process_metadata_properties.py::test_clustermarkers_case_groups_by_current_identity\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.23s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_clustermarkers_allmarker_plots_use_log2fc_heatmap_defaults",
+   "pre_fix_commit": "37ac1257a3289a48ff97410b3309139bda3ffaf1",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "tests/property/test_process_metadata_properties.py:53: in test_clustermarkers_allmarker_plots_use_log2fc_heatmap_defaults\n    assert options.get(\"plot_type\") == \"heatmap_log2fc\"\nE   AssertionError: assert 'heatmap' == 'heatmap_log2fc'\nE     \nE     - heatmap_log2fc\nE     + heatmap\n=========================== short test summary info ============================\nFAILED tests/property/test_process_metadata_properties.py::test_clustermarkers_allmarker_plots_use_log2fc_heatmap_defaults\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.53s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_sampleinfo_exclude_cols_covers_all_data_path_columns",
+   "pre_fix_commit": "dd1cd690ee7c575f19f2fb2acd5ce24096097929",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 3.8,
+   "tail": ":8: in <module>\n    from .processes import SampleInfo\nimmunopipe/processes.py:7: in <module>\n    from pipen_board import from_pipen_board\nE   ImportError: cannot import name 'from_pipen_board' from 'pipen_board' (/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/pipen_board/__init__.py)\n=========================== short test summary info ============================\nFAILED tests/property/test_process_metadata_properties.py::test_sampleinfo_exclude_cols_covers_all_data_path_columns\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.44s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_screpcombiningexpression_requires_vdj_before_rna",
+   "pre_fix_commit": "767bd00d07677b1a16e23a6ddf36102e1ba6045c",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.5,
+   "tail": "e/pipeline.py:8: in <module>\n    from .processes import start_processes\nimmunopipe/processes.py:14: in <module>\n    from biopipen.ns.tcr import (\nE   ImportError: cannot import name 'TCRClustering' from 'biopipen.ns.tcr' (/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/biopipen/ns/tcr.py)\n=========================== short test summary info ============================\nFAILED tests/property/test_process_metadata_properties.py::test_screpcombiningexpression_requires_vdj_before_rna\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.22s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_pipeline_desc_includes_version",
+   "pre_fix_commit": "393b4997af44cce094c8120557c62bdb53d418a8",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.8,
+   "tail": "^^^^^^^^^^^^^\nimmunopipe/pipeline.py:8: in <module>\n    from .processes import SampleInfo\nimmunopipe/processes.py:12: in <module>\n    from biopipen.ns.tcr import (\nE   ImportError: cannot import name 'TCRClustering' from 'biopipen.ns.tcr' (/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/biopipen/ns/tcr.py)\n=========================== short test summary info ============================\nFAILED tests/property/test_process_metadata_properties.py::test_pipeline_desc_includes_version\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.52s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_processes_module_imports_without_config",
+   "pre_fix_commit": "be25591070c54beba24416b4c89f1db901e3f8e8",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.7,
+   "tail": "an: 'CDR3Clustering'?\nE     \nE   assert 1 == 0\nE    +  where 1 = CompletedProcess(args=['/home/pwwang/github/immunopipe/.venv/bin/python', '-c', 'import immunopipe.processes'], return.../pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/biopipen/ns/tcr.py). Did you mean: \\'CDR3Clustering\\'?\\n').returncode\n=========================== short test summary info ============================\nFAILED tests/property/test_process_metadata_properties.py::test_processes_module_imports_without_config\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.52s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_process_metadata_properties.py::test_gbatch_daemon_logs_version_on_show_versions",
+   "pre_fix_commit": "eef404e09596250934abd747d160362b62b40a4b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "immunopipe/gbatch.py:10: in <module>\n    from xqute.schedulers.gbatch_scheduler import DEFAULT_MOUNTED_ROOT\nE   ImportError: cannot import name 'DEFAULT_MOUNTED_ROOT' from 'xqute.schedulers.gbatch_scheduler' (/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/xqute/schedulers/gbatch_scheduler.py)\n=========================== short test summary info ============================\nFAILED tests/property/test_process_metadata_properties.py::test_gbatch_daemon_logs_version_on_show_versions\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.53s",
+   "attempts": 1
+  }
+ ],
+ "errors": []
+}
