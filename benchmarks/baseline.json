@@ -1,0 +1,298 @@
+{
+ "schema_version": 1,
+ "repo": "immunopipe",
+ "dist_name": "immunopipe",
+ "relation": "root",
+ "pinned_version": "==2.7.1",
+ "installed_version": "2.7.1",
+ "installed_version_inventory": "2.7.1",
+ "generated_at": "2026-12-15T14:08:02.303406-07:00",
+ "git": {
+  "default_branch": "master",
+  "base_ref": "origin/master",
+  "base_sha": "7f0251a5d17a01aad3af202e924a094762972a28",
+  "working_branch": "opt/aggressive-optimization",
+  "task": "t_322e8182",
+  "harness_commit": "f333848649d5ace1c8331f4a733a025765790dd5",
+  "no_library_source_changes": true
+ },
+ "environment": {
+  "wsl": {
+   "wsl_distro": "Ubuntu-24.04",
+   "wsl_kernel": "6.18.40.1-microsoft-standard-WSL2",
+   "host_cpu_model": "13th Gen Intel(R) Core(TM) i9-13900",
+   "cpu_count": 32,
+   "memory_gb": 23.5,
+   "uv_version": "uv 0.11.6 (x86_64-unknown-linux-gnu)",
+   "system_python": "Python 3.12.16",
+   "load_average_at_build": [
+    0.94,
+    2.7,
+    6.21
+   ],
+   "machine_note": "shared dev box; other unrelated agent workloads (langgraph/smart-cyto) were running during measurements - every timing is a median of >=5 samples"
+  },
+  "repo_venv": {
+   "version_info": "3.12.16",
+   "include_system_site_packages": "false",
+   "uv": "0.11.6"
+  },
+  "python_version": "3.12.16",
+  "python_executable": "/home/pwwang/github/immunopipe/.venv/bin/python"
+ },
+ "test_suite": {
+  "documented": "CI test.yml / Makefile: make test -> uv run --extra cli-gbatch pytest tests -v (test data already present under tests/running; CI seeds it with make test-data)",
+  "sync_command": "uv sync --all-extras",
+  "prep_command": null,
+  "test_command": "uv run --extra cli-gbatch pytest tests -v",
+  "reproduce": "cd ~/github/immunopipe && uv sync --all-extras && uv run --extra cli-gbatch pytest tests -v --junitxml=<out>/junit.xml",
+  "status": "completed",
+  "counts": {
+   "tests": 106,
+   "passed": 91,
+   "failures": 15,
+   "errors": 0,
+   "skipped": 0
+  },
+  "wall_seconds": 255.304,
+  "exit_code": 1,
+  "junit_xml": "/home/pwwang/github/.opt-run/raw/tests/immunopipe/junit.xml",
+  "failures": [
+   {
+    "nodeid": "tests.test_processes::test_seuratpreparing",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_seuratpreparing>>\n\n    @pytest.mark.forked\n    def test_seuratpreparing(request):\n>       outdir = run_process(\n            \"SeuratPreparing\",\n            \"SeuratPreparing.config.toml\",\n            request=request,\n        )\n\ntests/test_processes.py:47: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'SeuratPreparing'\n[+188 more lines; full report in element text]",
+    "detail_tail": "arizedExperiment_1.40.0\nE               [103] scattermore_1.2             stats4_4.5.3               \nE               [105] pls_2.9-0                   graphlayouts_1.2.5         \nE               [107] Biobase_2.70.0              matrixStats_1.5.0          \nE               [109] stringi_1.8.9               codetools_0.2-20           \nE               [111] ggraph_2.2.2                tibble_3.3.1               \nE               [113] qvalue_2.42.0               cli_3.6.6                  \nE               [115] RcppParallel_6.2.1          uwot_0.2.5                 \nE               [117] systemfonts_1.3.3           tidyseurat_0.8.10          \nE               [119] Rcpp_1.1.2                  globals_0.20.0             \nE               [121] png_0.1-9                   parallel_4.5.3             \nE               [123] MatrixModels_0.5-4          ggplot2_4.0.4              \nE               [125] dotCall64_1.2               ggalluvial_0.12.6          \nE               [127] plotthis_0.14.1             gglogger_0.1.9             \nE               [129] listenv_1.1.0               viridisLite_0.4.3          \nE               [131] scRepertoire_2.7.3          enrichit_0.0.4             \nE               [133] scales_1.4.0                ggridges_0.5.7             \nE               [135] crayon_1.5.3                purrr_1.2.2                \nE               [137] rlang_1.3.0                 qs2_0.1.5                  \nE               [139] cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_seuratclustering",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_seuratclustering>>\n\n    @pytest.mark.forked\n    def test_seuratclustering(request):\n>       outdir = run_process(\n            \"SeuratClustering\",\n            \"SeuratClustering.config.toml\",\n            export=False,\n            request=request,\n        )\n\ntests/test_processes.py:68: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'SeuratClustering'\n[+186 more lines; full report in element text]",
+    "detail_tail": "Extra_2.3.1            \nE               [101] IRanges_2.44.0              Seqinfo_1.0.0              \nE               [103] SummarizedExperiment_1.40.0 scattermore_1.2            \nE               [105] stats4_4.5.3                pls_2.9-0                  \nE               [107] graphlayouts_1.2.5          Biobase_2.70.0             \nE               [109] matrixStats_1.5.0           stringi_1.8.9              \nE               [111] codetools_0.2-20            ggraph_2.2.2               \nE               [113] tibble_3.3.1                qvalue_2.42.0              \nE               [115] cli_3.6.6                   RcppParallel_6.2.1         \nE               [117] uwot_0.2.5                  tidyseurat_0.8.10          \nE               [119] Rcpp_1.1.2                  globals_0.20.0             \nE               [121] png_0.1-9                   parallel_4.5.3             \nE               [123] MatrixModels_0.5-4          ggplot2_4.0.4              \nE               [125] dotCall64_1.2               ggalluvial_0.12.6          \nE               [127] plotthis_0.14.1             listenv_1.1.0              \nE               [129] viridisLite_0.4.3           scRepertoire_2.7.3         \nE               [131] enrichit_0.0.4              scales_1.4.0               \nE               [133] ggridges_0.5.7              crayon_1.5.3               \nE               [135] purrr_1.2.2                 qs2_0.1.5                  \nE               [137] cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_clustermarkers",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_clustermarkers>>\n\n    @pytest.mark.forked\n    def test_clustermarkers(request):\n>       outdir = run_process(\n            \"ClusterMarkers\",\n            \"ClusterMarkers.config.toml\",\n            export=True,\n            request=request,\n        )\n\ntests/test_processes.py:79: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'ClusterMarkers'\n[+185 more lines; full report in element text]",
+    "detail_tail": "select_1.2.1           \nE                [95] SingleCellExperiment_1.32.0 pbapply_1.7-5              \nE                [97] gridExtra_2.3.1             IRanges_2.44.0             \nE                [99] Seqinfo_1.0.0               SummarizedExperiment_1.40.0\nE               [101] scattermore_1.2             stats4_4.5.3               \nE               [103] pls_2.9-0                   graphlayouts_1.2.5         \nE               [105] Biobase_2.70.0              matrixStats_1.5.0          \nE               [107] stringi_1.8.9               codetools_0.2-20           \nE               [109] ggraph_2.2.2                tibble_3.3.1               \nE               [111] qvalue_2.42.0               cli_3.6.6                  \nE               [113] RcppParallel_6.2.1          uwot_0.2.5                 \nE               [115] Rcpp_1.1.2                  globals_0.20.0             \nE               [117] png_0.1-9                   parallel_4.5.3             \nE               [119] MatrixModels_0.5-4          dotCall64_1.2              \nE               [121] ggalluvial_0.12.6           listenv_1.1.0              \nE               [123] viridisLite_0.4.3           scRepertoire_2.7.3         \nE               [125] enrichit_0.0.4              scales_1.4.0               \nE               [127] ggridges_0.5.7              crayon_1.5.3               \nE               [129] purrr_1.2.2                 qs2_0.1.5                  \nE               [131] cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_torbcellselection",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_torbcellselection>>\n\n    @pytest.mark.forked\n    def test_torbcellselection(request):\n>       outdir = run_process(\n            \"TOrBCellSelection\",\n            \"TOrBCellSelection.config.toml\",\n            export=True,\n            request=request,\n        )\n\ntests/test_processes.py:93: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'TOrBCellSelection'\n[+185 more lines; full report in element text]",
+    "detail_tail": "leCellExperiment_1.32.0\nE                [95] pbapply_1.7-5               gridExtra_2.3.1            \nE                [97] IRanges_2.44.0              Seqinfo_1.0.0              \nE                [99] SummarizedExperiment_1.40.0 scattermore_1.2            \nE               [101] stats4_4.5.3                pls_2.9-0                  \nE               [103] graphlayouts_1.2.5          Biobase_2.70.0             \nE               [105] matrixStats_1.5.0           stringi_1.8.9              \nE               [107] codetools_0.2-20            ggraph_2.2.2               \nE               [109] qvalue_2.42.0               cli_3.6.6                  \nE               [111] RcppParallel_6.2.1          uwot_0.2.5                 \nE               [113] tidyseurat_0.8.10           Rcpp_1.1.2                 \nE               [115] globals_0.20.0              png_0.1-9                  \nE               [117] parallel_4.5.3              MatrixModels_0.5-4         \nE               [119] ggplot2_4.0.4               dotCall64_1.2              \nE               [121] ggalluvial_0.12.6           listenv_1.1.0              \nE               [123] viridisLite_0.4.3           scRepertoire_2.7.3         \nE               [125] enrichit_0.0.4              scales_1.4.0               \nE               [127] ggridges_0.5.7              crayon_1.5.3               \nE               [129] purrr_1.2.2                 qs2_0.1.5                  \nE               [131] cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_torbcellselection_with_cellbarcodes",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_torbcellselection_with_cellbarcodes>>\n\n    @pytest.mark.forked\n    def test_torbcellselection_with_cellbarcodes(request):\n>       outdir = run_process(\n            \"TOrBCellSelection\",\n            \"TOrBCellSelectionWithCellbarcodes.config.toml\",\n            export=True,\n            request=request,\n        )\n\ntests/test_processes.py:104: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'TOrBCellSelection'\n[+185 more lines; full report in element text]",
+    "detail_tail": "leCellExperiment_1.32.0\nE                [95] pbapply_1.7-5               gridExtra_2.3.1            \nE                [97] IRanges_2.44.0              Seqinfo_1.0.0              \nE                [99] SummarizedExperiment_1.40.0 scattermore_1.2            \nE               [101] stats4_4.5.3                pls_2.9-0                  \nE               [103] graphlayouts_1.2.5          Biobase_2.70.0             \nE               [105] matrixStats_1.5.0           stringi_1.8.9              \nE               [107] codetools_0.2-20            ggraph_2.2.2               \nE               [109] qvalue_2.42.0               cli_3.6.6                  \nE               [111] RcppParallel_6.2.1          uwot_0.2.5                 \nE               [113] tidyseurat_0.8.10           Rcpp_1.1.2                 \nE               [115] globals_0.20.0              png_0.1-9                  \nE               [117] parallel_4.5.3              MatrixModels_0.5-4         \nE               [119] ggplot2_4.0.4               dotCall64_1.2              \nE               [121] ggalluvial_0.12.6           listenv_1.1.0              \nE               [123] viridisLite_0.4.3           scRepertoire_2.7.3         \nE               [125] enrichit_0.0.4              scales_1.4.0               \nE               [127] ggridges_0.5.7              crayon_1.5.3               \nE               [129] purrr_1.2.2                 qs2_0.1.5                  \nE               [131] cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_screpcombiningexpression",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_screpcombiningexpression>>\n\n    @pytest.mark.forked\n    def test_screpcombiningexpression(request):\n>       outdir = run_process(\n            \"ScRepCombiningExpression\",\n            \"ScRep.config.toml\",\n            export=False,\n            request=request,\n        )\n\ntests/test_processes.py:126: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'ScRepCombiningExpression'\n[+185 more lines; full report in element text]",
+    "detail_tail": "             [97] SingleCellExperiment_1.32.0 pbapply_1.7-5              \nE                [99] gridExtra_2.3.1             IRanges_2.44.0             \nE               [101] Seqinfo_1.0.0               SummarizedExperiment_1.40.0\nE               [103] scattermore_1.2             stats4_4.5.3               \nE               [105] pls_2.9-0                   graphlayouts_1.2.5         \nE               [107] Biobase_2.70.0              matrixStats_1.5.0          \nE               [109] stringi_1.8.9               codetools_0.2-20           \nE               [111] ggraph_2.2.2                tibble_3.3.1               \nE               [113] qvalue_2.42.0               cli_3.6.6                  \nE               [115] RcppParallel_6.2.1          uwot_0.2.5                 \nE               [117] tidyseurat_0.8.10           Rcpp_1.1.2                 \nE               [119] globals_0.20.0              png_0.1-9                  \nE               [121] parallel_4.5.3              MatrixModels_0.5-4         \nE               [123] dotCall64_1.2               ggalluvial_0.12.6          \nE               [125] plotthis_0.14.1             listenv_1.1.0              \nE               [127] viridisLite_0.4.3           enrichit_0.0.4             \nE               [129] scales_1.4.0                ggridges_0.5.7             \nE               [131] crayon_1.5.3                purrr_1.2.2                \nE               [133] qs2_0.1.5                   cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_seuratclusterstats",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_seuratclusterstats>>\n\n    @pytest.mark.forked\n    def test_seuratclusterstats(request):\n>       outdir = run_process(\n            \"SeuratClusterStats\",\n            \"SeuratClusterStats.config.toml\",\n            export=True,\n            request=request,\n        )\n\ntests/test_processes.py:137: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'SeuratClusterStats'\n[+184 more lines; full report in element text]",
+    "detail_tail": "             [91] tidyselect_1.2.1            SingleCellExperiment_1.32.0\nE                [93] pbapply_1.7-5               gridExtra_2.3.1            \nE                [95] IRanges_2.44.0              Seqinfo_1.0.0              \nE                [97] SummarizedExperiment_1.40.0 scattermore_1.2            \nE                [99] stats4_4.5.3                pls_2.9-0                  \nE               [101] graphlayouts_1.2.5          Biobase_2.70.0             \nE               [103] matrixStats_1.5.0           stringi_1.8.9              \nE               [105] codetools_0.2-20            ggraph_2.2.2               \nE               [107] qvalue_2.42.0               cli_3.6.6                  \nE               [109] RcppParallel_6.2.1          uwot_0.2.5                 \nE               [111] Rcpp_1.1.2                  globals_0.20.0             \nE               [113] png_0.1-9                   parallel_4.5.3             \nE               [115] MatrixModels_0.5-4          dotCall64_1.2              \nE               [117] ggalluvial_0.12.6           plotthis_0.14.1            \nE               [119] listenv_1.1.0               viridisLite_0.4.3          \nE               [121] scRepertoire_2.7.3          enrichit_0.0.4             \nE               [123] scales_1.4.0                ggridges_0.5.7             \nE               [125] crayon_1.5.3                purrr_1.2.2                \nE               [127] qs2_0.1.5                   cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_clonalstats",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_clonalstats>>\n\n    @pytest.mark.forked\n    def test_clonalstats(request):\n>       outdir = run_process(\n            \"ClonalStats\",\n            \"ClonalStats.config.toml\",\n            export=True,\n            request=request,\n        )\n\ntests/test_processes.py:150: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'ClonalStats'\n[+186 more lines; full report in element text]",
+    "detail_tail": "ges_2.44.0             \nE               [101] Seqinfo_1.0.0               SummarizedExperiment_1.40.0\nE               [103] scattermore_1.2             stats4_4.5.3               \nE               [105] pls_2.9-0                   graphlayouts_1.2.5         \nE               [107] Biobase_2.70.0              matrixStats_1.5.0          \nE               [109] stringi_1.8.9               codetools_0.2-20           \nE               [111] ggraph_2.2.2                qvalue_2.42.0              \nE               [113] tibble_3.3.1                cli_3.6.6                  \nE               [115] RcppParallel_6.2.1          uwot_0.2.5                 \nE               [117] tidyseurat_0.8.10           Rcpp_1.1.2                 \nE               [119] globals_0.20.0              png_0.1-9                  \nE               [121] parallel_4.5.3              MatrixModels_0.5-4         \nE               [123] ggplot2_4.0.4               dotCall64_1.2              \nE               [125] ggalluvial_0.12.6           plotthis_0.14.1            \nE               [127] listenv_1.1.0               viridisLite_0.4.3          \nE               [129] scRepertoire_2.7.3          enrichit_0.0.4             \nE               [131] scales_1.4.0                ggridges_0.5.7             \nE               [133] crayon_1.5.3                SeuratObject_5.4.0         \nE               [135] purrr_1.2.2                 qs2_0.1.5                  \nE               [137] cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_scfgsea",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_scfgsea>>\n\n    @pytest.mark.forked\n    def test_scfgsea(request):\n>       outdir = run_process(\n            \"ScFGSEA\",\n            \"ScFGSEA.config.toml\",\n            export=True,\n            request=request,\n        )\n\ntests/test_processes.py:165: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'ScFGSEA'\nconfigfile = '/home/pwwang/github/immunopipe/tests/running/configs/ScFGSEA.config.toml'\n[+184 more lines; full report in element text]",
+    "detail_tail": "             [95] SingleCellExperiment_1.32.0 pbapply_1.7-5              \nE                [97] gridExtra_2.3.1             IRanges_2.44.0             \nE                [99] Seqinfo_1.0.0               SummarizedExperiment_1.40.0\nE               [101] scattermore_1.2             stats4_4.5.3               \nE               [103] pls_2.9-0                   graphlayouts_1.2.5         \nE               [105] Biobase_2.70.0              matrixStats_1.5.0          \nE               [107] stringi_1.8.9               codetools_0.2-20           \nE               [109] ggraph_2.2.2                tibble_3.3.1               \nE               [111] qvalue_2.42.0               cli_3.6.6                  \nE               [113] RcppParallel_6.2.1          uwot_0.2.5                 \nE               [115] Rcpp_1.1.2                  globals_0.20.0             \nE               [117] png_0.1-9                   parallel_4.5.3             \nE               [119] MatrixModels_0.5-4          dotCall64_1.2              \nE               [121] ggalluvial_0.12.6           plotthis_0.14.1            \nE               [123] listenv_1.1.0               viridisLite_0.4.3          \nE               [125] scRepertoire_2.7.3          enrichit_0.0.4             \nE               [127] scales_1.4.0                ggridges_0.5.7             \nE               [129] crayon_1.5.3                purrr_1.2.2                \nE               [131] qs2_0.1.5                   cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_ccc",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_ccc>>\n\n    @pytest.mark.forked\n    def test_ccc(request):\n>       outdir = run_process(\n            \"CellCellCommunication\",\n            \"CellCellCommunication.config.toml\",\n            export=False,\n            request=request,\n        )\n\ntests/test_processes.py:176: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'CellCellCommunication'\n[+136 more lines; full report in element text]",
+    "detail_tail": ".0\t/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/varname/__init__.py\nE               uvloop\t0.23.0\t0.23.0\t/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/uvloop/__init__.py\nE               simplug\t0.5.7\t0.5.7\t/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/simplug/__init__.py\nE               xqute\t2.2.1\t2.2.1\t/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/xqute/__init__.py\nE               pipen\t1.2.4\t1.2.4\t/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/pipen/__init__.py\nE               pipen_report\t1.3.2\t1.3.2\t/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/pipen_report/__init__.py\nE               imagesize\t2.0.1\t2.0.1\t/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/imagesize/__init__.py\nE               markdown\t3.11.3\t3.11.3\t/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/markdown/__init__.py\nE               numpy\t2.5.5\t2.5.5\t/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/numpy/__init__.py\nE               dateutil\t4.0.0\t-\t/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/dateutil/__init__.py\nE               _cyutility\t-\t-\t/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/pandas/_libs/_cyutility.cpython-312-x86_64-linux-gnu.so\nE               pandas\t3.1.1\t3.1.1\t/home/pwwang/github/immunopipe/.venv/lib/python3.12/site-packages/pandas/__init__.py\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_cccplots",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_cccplots>>\n\n    @pytest.mark.forked\n    def test_cccplots(request):\n>       outdir = run_process(\n            \"CellCellCommunicationPlots\",\n            \"CellCellCommunication.config.toml\",\n            export=True,\n            request=request,\n        )\n\ntests/test_processes.py:187: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'CellCellCommunicationPlots'\n[+185 more lines; full report in element text]",
+    "detail_tail": "ply_1.7-5              \nE                [99] gridExtra_2.3.1             IRanges_2.44.0             \nE               [101] Seqinfo_1.0.0               SummarizedExperiment_1.40.0\nE               [103] scattermore_1.2             stats4_4.5.3               \nE               [105] pls_2.9-0                   graphlayouts_1.2.5         \nE               [107] Biobase_2.70.0              matrixStats_1.5.0          \nE               [109] stringi_1.8.9               codetools_0.2-20           \nE               [111] ggraph_2.2.2                qvalue_2.42.0              \nE               [113] tibble_3.3.1                cli_3.6.6                  \nE               [115] uwot_0.2.5                  tidyseurat_0.8.10          \nE               [117] Rcpp_1.1.2                  globals_0.20.0             \nE               [119] png_0.1-9                   parallel_4.5.3             \nE               [121] MatrixModels_0.5-4          ggplot2_4.0.4              \nE               [123] dotCall64_1.2               ggalluvial_0.12.6          \nE               [125] plotthis_0.14.1             listenv_1.1.0              \nE               [127] viridisLite_0.4.3           scRepertoire_2.7.3         \nE               [129] enrichit_0.0.4              scales_1.4.0               \nE               [131] ggridges_0.5.7              crayon_1.5.3               \nE               [133] SeuratObject_5.4.0          purrr_1.2.2                \nE               [135] cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_topexpressinggenes",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_topexpressinggenes>>\n\n    @pytest.mark.forked\n    def test_topexpressinggenes(request):\n>       outdir = run_process(\n            \"TopExpressingGenes\",\n            \"TopExpressingGenes.config.toml\",\n            export=True,\n            request=request,\n        )\n\ntests/test_processes.py:200: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'TopExpressingGenes'\n[+186 more lines; full report in element text]",
+    "detail_tail": "Extra_2.3.1            \nE                [99] IRanges_2.44.0              Seqinfo_1.0.0              \nE               [101] SummarizedExperiment_1.40.0 scattermore_1.2            \nE               [103] stats4_4.5.3                pls_2.9-0                  \nE               [105] graphlayouts_1.2.5          Biobase_2.70.0             \nE               [107] matrixStats_1.5.0           stringi_1.8.9              \nE               [109] codetools_0.2-20            ggraph_2.2.2               \nE               [111] tibble_3.3.1                qvalue_2.42.0              \nE               [113] cli_3.6.6                   RcppParallel_6.2.1         \nE               [115] uwot_0.2.5                  tidyseurat_0.8.10          \nE               [117] Rcpp_1.1.2                  globals_0.20.0             \nE               [119] png_0.1-9                   parallel_4.5.3             \nE               [121] MatrixModels_0.5-4          ggplot2_4.0.4              \nE               [123] dotCall64_1.2               ggalluvial_0.12.6          \nE               [125] plotthis_0.14.1             listenv_1.1.0              \nE               [127] viridisLite_0.4.3           scRepertoire_2.7.3         \nE               [129] enrichit_0.0.4              scales_1.4.0               \nE               [131] ggridges_0.5.7              crayon_1.5.3               \nE               [133] purrr_1.2.2                 qs2_0.1.5                  \nE               [135] cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_pseudobulkdeg",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_pseudobulkdeg>>\n\n    @pytest.mark.forked\n    def test_pseudobulkdeg(request):\n>       outdir = run_process(\n            \"PseudoBulkDEG\",\n            \"PseudoBulkDEG.config.toml\",\n            export=True,\n            request=request,\n        )\n\ntests/test_processes.py:214: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'PseudoBulkDEG'\n[+186 more lines; full report in element text]",
+    "detail_tail": "ply_1.7-5              \nE                [99] gridExtra_2.3.1             IRanges_2.44.0             \nE               [101] Seqinfo_1.0.0               SummarizedExperiment_1.40.0\nE               [103] scattermore_1.2             stats4_4.5.3               \nE               [105] pls_2.9-0                   graphlayouts_1.2.5         \nE               [107] Biobase_2.70.0              matrixStats_1.5.0          \nE               [109] stringi_1.8.9               codetools_0.2-20           \nE               [111] ggraph_2.2.2                tibble_3.3.1               \nE               [113] qvalue_2.42.0               cli_3.6.6                  \nE               [115] RcppParallel_6.2.1          uwot_0.2.5                 \nE               [117] tidyseurat_0.8.10           Rcpp_1.1.2                 \nE               [119] globals_0.20.0              png_0.1-9                  \nE               [121] parallel_4.5.3              MatrixModels_0.5-4         \nE               [123] ggplot2_4.0.4               dotCall64_1.2              \nE               [125] ggalluvial_0.12.6           listenv_1.1.0              \nE               [127] viridisLite_0.4.3           scRepertoire_2.7.3         \nE               [129] enrichit_0.0.4              scales_1.4.0               \nE               [131] ggridges_0.5.7              crayon_1.5.3               \nE               [133] purrr_1.2.2                 qs2_0.1.5                  \nE               [135] cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_pseudobulkdeg_edger",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_pseudobulkdeg_edger>>\n\n    @pytest.mark.forked\n    def test_pseudobulkdeg_edger(request):\n>       outdir = run_process(\n            \"PseudoBulkDEG\",\n            \"PseudoBulkDEG_edgeR.config.toml\",\n            export=True,\n            request=request,\n        )\n\ntests/test_processes.py:227: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'PseudoBulkDEG'\n[+186 more lines; full report in element text]",
+    "detail_tail": "ply_1.7-5              \nE                [99] gridExtra_2.3.1             IRanges_2.44.0             \nE               [101] Seqinfo_1.0.0               SummarizedExperiment_1.40.0\nE               [103] scattermore_1.2             stats4_4.5.3               \nE               [105] pls_2.9-0                   graphlayouts_1.2.5         \nE               [107] Biobase_2.70.0              matrixStats_1.5.0          \nE               [109] stringi_1.8.9               codetools_0.2-20           \nE               [111] ggraph_2.2.2                tibble_3.3.1               \nE               [113] qvalue_2.42.0               cli_3.6.6                  \nE               [115] RcppParallel_6.2.1          uwot_0.2.5                 \nE               [117] tidyseurat_0.8.10           Rcpp_1.1.2                 \nE               [119] globals_0.20.0              png_0.1-9                  \nE               [121] parallel_4.5.3              MatrixModels_0.5-4         \nE               [123] ggplot2_4.0.4               dotCall64_1.2              \nE               [125] ggalluvial_0.12.6           listenv_1.1.0              \nE               [127] viridisLite_0.4.3           scRepertoire_2.7.3         \nE               [129] enrichit_0.0.4              scales_1.4.0               \nE               [131] ggridges_0.5.7              crayon_1.5.3               \nE               [133] purrr_1.2.2                 qs2_0.1.5                  \nE               [135] cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   },
+   {
+    "nodeid": "tests.test_processes::test_cdr3aaphyschem",
+    "kind": "failure",
+    "message": "request = <FixtureRequest for <Function test_cdr3aaphyschem>>\n\n    @pytest.mark.forked\n    def test_cdr3aaphyschem(request):\n>       outdir = run_process(\n            \"CDR3AAPhyschem\",\n            \"CDR3AAPhyschem.config.toml\",\n            export=True,\n            request=request,\n        )\n\ntests/test_processes.py:240: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nprocess = 'CDR3AAPhyschem'\n[+189 more lines; full report in element text]",
+    "detail_tail": "ply_1.7-5              \nE               [103] gridExtra_2.3.1             IRanges_2.44.0             \nE               [105] Seqinfo_1.0.0               SummarizedExperiment_1.40.0\nE               [107] scattermore_1.2             stats4_4.5.3               \nE               [109] graphlayouts_1.2.5          pls_2.9-0                  \nE               [111] Biobase_2.70.0              matrixStats_1.5.0          \nE               [113] stringi_1.8.9               codetools_0.2-20           \nE               [115] ggraph_2.2.2                qvalue_2.42.0              \nE               [117] cli_3.6.6                   RcppParallel_6.2.1         \nE               [119] uwot_0.2.5                  tidyseurat_0.8.10          \nE               [121] Rcpp_1.1.2                  globals_0.20.0             \nE               [123] png_0.1-9                   parallel_4.5.3             \nE               [125] MatrixModels_0.5-4          ggplot2_4.0.4              \nE               [127] dotCall64_1.2               ggalluvial_0.12.6          \nE               [129] listenv_1.1.0               viridisLite_0.4.3          \nE               [131] scRepertoire_2.7.3          enrichit_0.0.4             \nE               [133] scales_1.4.0                ggridges_0.5.7             \nE               [135] crayon_1.5.3                SeuratObject_5.4.0         \nE               [137] purrr_1.2.2                 qs2_0.1.5                  \nE               [139] cowplot_1.2.0\n\ntests/conftest.py:127: RuntimeError"
+   }
+  ],
+  "skipped_tests": [],
+  "skip_reason": null,
+  "notes": [
+   "wall_seconds is from the second (idle, sequential) pass; the first pass ran while benchmark probes were also executing and is kept as wall_seconds_pass1_concurrent_load",
+   "15 pre-existing failure(s) recorded, not fixed in this task"
+  ],
+  "failure_log_excerpt": [
+   "E               RuntimeError: Failed to run the process.",
+   "12-15 13:53:28 E verbose SeuratPreparing: Error in loadNamespace(x) : there is no package called \u2018DoubletFinder\u2019",
+   "ERROR    pipen.verbose:proc.py:582 SeuratPreparing: Error in loadNamespace(x) : there is no package called \u2018DoubletFinder\u2019",
+   "12-15 13:53:37 E verbose SeuratClustering: Error in qs2::qs_read(file) :",
+   "ERROR    pipen.verbose:proc.py:582 SeuratClustering: Error in qs2::qs_read(file) :",
+   "12-15 13:53:46 E verbose ClusterMarkers: Error in qs2::qs_read(file) :",
+   "ERROR    pipen.verbose:proc.py:582 ClusterMarkers: Error in qs2::qs_read(file) :",
+   "12-15 13:53:58 E verbose TOrBCellSelection: Error in qs2::qs_read(file) :",
+   "ERROR    pipen.verbose:proc.py:582 TOrBCellSelection: Error in qs2::qs_read(file) :",
+   "12-15 13:54:06 E verbose TOrBCellSelection: Error in qs2::qs_read(file) :",
+   "12-15 13:54:16 E verbose ScRepCombiningExpression: Error in qs2::qs_read(file) :",
+   "ERROR    pipen.verbose:proc.py:582 ScRepCombiningExpression: Error in qs2::qs_read(file) :"
+  ],
+  "wall_seconds_pass1_concurrent_load": 775.094
+ },
+ "import_time": {
+  "command": "python -c \"import immunopipe\"",
+  "runs": 5,
+  "import_seconds": {
+   "median": 0.635708,
+   "min": 0.562585,
+   "max": 2.042768,
+   "runs": [
+    0.562585,
+    0.635708,
+    0.640774,
+    2.042768,
+    0.612915
+   ]
+  },
+  "startup_seconds": {
+   "median": 0.006438,
+   "min": 0.006193,
+   "max": 0.007229,
+   "runs": [
+    0.006193,
+    0.006438,
+    0.007229,
+    0.006458,
+    0.006388
+   ]
+  },
+  "import_delta_median_seconds": 0.62927,
+  "python": "/home/pwwang/github/immunopipe/.venv/bin/python",
+  "note": "fresh interpreter per sample; startup_seconds = `python -c pass` baseline; median of --runs=5"
+ },
+ "cache_probe": {
+  "kind": "import_only",
+  "description": "import only (root pipeline package; see immunopipe chain benchmark)",
+  "measurement": null,
+  "note": "first_call = first evaluation on the input; repeat_call = median of 9 subsequent evaluations in the same process on the same input; first_over_repeat_ratio is the headroom a perfect memo cache would recover. The first call can include one-time lazy imports/initialization performed inside the callable (e.g. pipen-filters' slugify imports python-slugify on first use; pipen-args' Parser caches the parsed namespace after the first parse), so the ratio is an upper bound on steady-state re-computation cost."
+ },
+ "existing_benchmarks": {
+  "found": false,
+  "checked": [
+   "benchmarks/ or bench/ or asv config in repo root",
+   "tests/** for pytest-benchmark fixtures"
+  ],
+  "files": [],
+  "benchmark_test_files": [],
+  "note": "none: no benchmark suite / pytest-benchmark tests exist in repo at base commit"
+ },
+ "immunopipe_chain": {
+  "description": "measured inside immunopipe's venv (python 3.12.16) by immunopipe/benchmarks/immunopipe_chain.py",
+  "reproduce": "cd ~/github/immunopipe && uv run --no-sync python benchmarks/immunopipe_chain.py --json -",
+  "cold_imports": [
+   {
+    "module": "immunopipe",
+    "package": "immunopipe",
+    "runs": 5,
+    "startup_median_seconds": 0.006366,
+    "import_median_seconds": 0.613245,
+    "import_min_seconds": 0.589932,
+    "import_max_seconds": 0.640316,
+    "import_delta_median_seconds": 0.606879,
+    "import_runs": [
+     0.639825,
+     0.589932,
+     0.6117,
+     0.613245,
+     0.640316
+    ]
+   },
+   {
+    "module": "immunopipe.pipeline",
+    "package": "immunopipe (pipeline entry)",
+    "runs": 5,
+    "startup_median_seconds": 0.006727,
+    "import_median_seconds": 0.620552,
+    "import_min_seconds": 0.596761,
+    "import_max_seconds": 0.648772,
+    "import_delta_median_seconds": 0.613824,
+    "import_runs": [
+     0.596761,
+     0.623387,
+     0.620552,
+     0.615721,
+     0.648772
+    ]
+   }
+  ],
+  "chain_step": {
+   "package": "immunopipe",
+   "desc": "Immunopipe() construction: all processes annotated/registered, no run",
+   "setup_seconds": 0.149461,
+   "status": "ok",
+   "first_call_seconds": 0.031081,
+   "repeat_call_seconds_median": 0.000413,
+   "repeat_call_seconds_min": 0.000392,
+   "repeat_call_seconds_max": 0.000708,
+   "repeats": 7,
+   "repeat_runs": [
+    0.000708,
+    0.000483,
+    0.000427,
+    0.000413,
+    0.000399,
+    0.000392,
+    0.00041
+   ],
+   "first_over_repeat_ratio": 75.349
+  }
+ },
+ "harness_files": [
+  "benchmarks/opt_baseline.py",
+  "benchmarks/baseline.json",
+  "benchmarks/immunopipe_chain.py",
+  "benchmarks/immunopipe_chain.json"
+ ],
+ "measurement_protocol": {
+  "test_suite_wall_seconds": "wall clock of the documented test command measured on a second, idle, sequential pass (timeout 1800s; junitxml report parsed for counts)",
+  "import_time": "fresh interpreter `python -c 'import <module>'` vs `python -c pass`, interleaved, median of 5; import_delta = median(import) - median(startup)",
+  "cache_probe": "code in benchmarks/opt_baseline.py: warm setup excluded, first call vs median of 9 repeated calls on identical input in one process",
+  "machine": "WSL Ubuntu-24.04 on Windows 11 host, see environment.wsl"
+ },
+ "raw": {
+  "tests": "/home/pwwang/github/.opt-run/raw/tests/immunopipe",
+  "probe": "/home/pwwang/github/.opt-run/raw/probes/immunopipe.json"
+ }
+}
