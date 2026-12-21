@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Invariants - immunopipe</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Invariants";
+        var mkdocs_page_input_path = "invariants.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.configure({ ignoreUnescapedHTML: true }); hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="..">
+          <img src="../rtd-logo.png" class="logo" alt="Logo"/>
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="nav-scrollable-wrapper">
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../introduction/">Introduction</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../installation/">Installation</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../getting-started/">Geting started</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../gallery/">Gallery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../running/">Running the pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../preparing-input/">Preparing the input</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../configurations/">Configurations</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cli-utils/">CLI utilities</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../agent-skills/">Agent Skills</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mcp-server/">MCP Sever</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../ai-chat/">AI chat on reports</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Processes</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/SampleInfo/">SampleInfo</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/LoadingRNAFromSeurat/">LoadingRNAFromSeurat</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/SeuratPreparing/">SeuratPreparing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/SeuratClusteringOfAllCells/">SeuratClusteringOfAllCells</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/ClusterMarkersOfAllCells/">ClusterMarkersOfAllCells</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/TopExpressingGenesOfAllCells/">TopExpressingGenesOfAllCells</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/TOrBCellSelection/">TOrBCellSelection</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/ModuleScoreCalculator/">ModuleScoreCalculator</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/SeuratClustering/">SeuratClustering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/CellTypeAnnotation/">CellTypeAnnotation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/SeuratMap2Ref/">SeuratMap2Ref</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/ClusterMarkers/">ClusterMarkers</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/TopExpressingGenes/">TopExpressingGenes</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/SeuratSubClustering/">SeuratSubClustering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/Slingshot/">Slingshot</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/ScRepLoading/">ScRepLoading</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/ScRepCombiningExpression/">ScRepCombiningExpression</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/CDR3Clustering/">CDR3Clustering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/TESSA/">TESSA</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/SeuratClusterStats/">SeuratClusterStats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/ScFGSEA/">ScFGSEA</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/MarkersFinder/">MarkersFinder</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/PseudoBulkDEG/">PseudoBulkDEG</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/ClonalStats/">ClonalStats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/CDR3AAPhyschem/">CDR3AAPhyschem</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/CellCellCommunication/">CellCellCommunication</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/CellCellCommunicationPlots/">CellCellCommunicationPlots</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Metabolic Landscape Analysis</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/ScrnaMetabolicLandscape/">Introduction & Group Arguments</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/MetabolicInput/">MetabolicInput</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/MetabolicExprImputation/">MetabolicExprImputation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/MetabolicFeatures/">MetabolicFeatures</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/MetabolicPathwayActivity/">MetabolicPathwayActivity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../processes/MetabolicPathwayHeterogeneity/">MetabolicPathwayHeterogeneity</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../faq/">FAQ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../CHANGELOG/">Change log</a>
+                </li>
+              </ul>
+      </div>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">immunopipe</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Invariants</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/pwwang/immunopipe/blob/dev/docs/invariants.md">Edit on pwwang/immunopipe</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="implicit-invariants-immunopipe">Implicit invariants — <code>immunopipe</code><a class="headerlink" href="#implicit-invariants-immunopipe" title="Permanent link">&para;</a></h2>
+<p>Scope: <code>immunopipe</code> pipeline definition, config validation, and MCP config generation. The full pipeline process list (processes.py, 1971 lines) is large; invariants below cover the audited config/validation/generation core and flag version-pinning assumptions.</p>
+<p>Status legend: <strong>proven</strong> = step-by-step argument from cited lines (plus tests where noted); <strong>argued-only</strong> = argued from cited lines and/or a bounded hypothesis search, not a proof; <strong>counterexample found</strong> = minimized failing case saved as an <code>xfail</code> test in <code>tests/test_invariants.py</code>; <strong>unverified</strong> = not established.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Invariant</th>
+<th>Location</th>
+<th>Status</th>
+<th>Opt-relevant</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INV-1</td>
+<td>Host/VM immunopipe version mismatch is warned about but not enforced</td>
+<td><code>immunopipe/validate_config.py:90-112</code></td>
+<td>argued-only</td>
+<td>No</td>
+<td>Argument: <code>on_start</code> compares <code>IMMUNOPIPE_HOST_VERSION</code> env against <code>__version__</code> and logs warnings only (102-112); no exception/exit. Version pinning across the pwwang stack relies on metadata constraints (<code>immunopipe</code> pyproject pins <code>argx&lt;0.5,&gt;=0.4.7</code>, <code>biopipen&lt;2,&gt;=1.7.1</code>; inventory task t_a00abde8 verified metadata matches venv). Flagged as version-pinning assumption.</td>
+</tr>
+<tr>
+<td>INV-2</td>
+<td><code>validate_config</code> mutates the imported global <code>pipen_args.config</code> object (adds <code>has_vdj</code>, fills LoadingRNAFromSeurat env flags) and returns that same object</td>
+<td><code>immunopipe/validate_config.py:118-280</code></td>
+<td>argued-only</td>
+<td>YES — global mutation; calling validation twice or caching config surface must account for these writes</td>
+<td>Argument: line 134 writes <code>config.has_vdj = True</code>; lines 196-198 set <code>LoadingRNAFromSeurat.envs.*</code>; gbatch branch returns <code>config</code> early (201-214); SampleInfo branch derives <code>config.has_vdj</code> from header (232-237). Side effects persist into pipeline argument parsing. Argued-only.</td>
+</tr>
+<tr>
+<td>INV-3</td>
+<td><code>has_vdj</code> derivation: absent <code>TOrBCellSelection</code> means all cells are T cells: <code>SeuratClusteringOfAllCells</code> is an error, <code>ClusterMarkersOfAllCells</code>/<code>TopExpressingGenesOfAllCells</code> are warnings; with <code>LoadingRNAFromSeurat</code>, <code>has_vdj = 'SampleInfo' in config</code></td>
+<td><code>immunopipe/validate_config.py:137-199</code></td>
+<td>proven</td>
+<td>No</td>
+<td>Argument: error/warning branches at 137-163; LoadingRNAFromSeurat sets prepared/clustered defaults and <code>has_vdj = 'SampleInfo' in config</code> (193-199). Argued from code; existing tests cover config validation in <code>tests/</code> (some process tests fail for unrelated missing R package DoubletFinder per baseline).</td>
+</tr>
+<tr>
+<td>INV-4</td>
+<td><code>TOMLGenerator._deep_merge(a, b)</code> recursively merges nested dicts; scalar and list values in <code>b</code> replace those in <code>a</code></td>
+<td><code>immunopipe/mcp/toml_generator.py:296-313</code></td>
+<td>proven</td>
+<td>No</td>
+<td>Argument: lines 296-313: for keys in both whose values are both dict, recurse; otherwise assign <code>b</code>'s value; keys only in <code>a</code> are retained. Deterministic test <code>test_toml_deep_merge</code> added.</td>
+</tr>
+<tr>
+<td>INV-5</td>
+<td><code>get_config_surface()</code> caches the pipeline config surface globally in <code>_CONFIG_SURFACE</code> after first build</td>
+<td><code>immunopipe/mcp/options.py:600-622</code></td>
+<td>argued-only</td>
+<td>YES — global memo keyed by nothing; pipeline class/docstring changes after first call are invisible</td>
+<td>Argument: documented at 603-604 ('The result is cached, as building the pipeline is expensive'); global <code>_CONFIG_SURFACE</code> at 611. For a long-lived MCP server where pipeline code is fixed this is fine; for tests or dynamic pipelines the cache is stale. Flagged for caching review; no counterexample test authored.</td>
+</tr>
+<tr>
+<td>INV-6</td>
+<td><code>merge_configs(base, new)</code> returns TOML text; comments/formatting from both inputs are not preserved</td>
+<td><code>immunopipe/mcp/toml_generator.py:163-197; immunopipe/mcp/toml_generator.py:20-27</code></td>
+<td>argued-only</td>
+<td>No</td>
+<td>Argument: parse via <code>_toml_loads</code> then <code>_deep_merge</code> then <code>_toml_dumps</code> (163-197); comment lines are dropped by TOML parsing. Observed <code>merge_configs('a = 1\n', 'b = 2\n')</code> -&gt; <code>a = 1\nb = 2\n</code> (no comments in input to drop, but code path has no comment preservation). Argued-only.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="details">Details<a class="headerlink" href="#details" title="Permanent link">&para;</a></h3>
+<h4 id="inv-1">INV-1<a class="headerlink" href="#inv-1" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: Host/VM immunopipe version mismatch is warned about but not enforced</li>
+<li>Location: <code>immunopipe/validate_config.py:90-112</code></li>
+<li>Status: <strong>argued-only</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: <code>on_start</code> compares <code>IMMUNOPIPE_HOST_VERSION</code> env against <code>__version__</code> and logs warnings only (102-112); no exception/exit. Version pinning across the pwwang stack relies on metadata constraints (<code>immunopipe</code> pyproject pins <code>argx&lt;0.5,&gt;=0.4.7</code>, <code>biopipen&lt;2,&gt;=1.7.1</code>; inventory task t_a00abde8 verified metadata matches venv). Flagged as version-pinning assumption.</li>
+</ul>
+<h4 id="inv-2">INV-2<a class="headerlink" href="#inv-2" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: <code>validate_config</code> mutates the imported global <code>pipen_args.config</code> object (adds <code>has_vdj</code>, fills LoadingRNAFromSeurat env flags) and returns that same object</li>
+<li>Location: <code>immunopipe/validate_config.py:118-280</code></li>
+<li>Status: <strong>argued-only</strong></li>
+<li>Optimization relevance: YES — global mutation; calling validation twice or caching config surface must account for these writes</li>
+<li>Evidence: Argument: line 134 writes <code>config.has_vdj = True</code>; lines 196-198 set <code>LoadingRNAFromSeurat.envs.*</code>; gbatch branch returns <code>config</code> early (201-214); SampleInfo branch derives <code>config.has_vdj</code> from header (232-237). Side effects persist into pipeline argument parsing. Argued-only.</li>
+</ul>
+<h4 id="inv-3">INV-3<a class="headerlink" href="#inv-3" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: <code>has_vdj</code> derivation: absent <code>TOrBCellSelection</code> means all cells are T cells: <code>SeuratClusteringOfAllCells</code> is an error, <code>ClusterMarkersOfAllCells</code>/<code>TopExpressingGenesOfAllCells</code> are warnings; with <code>LoadingRNAFromSeurat</code>, <code>has_vdj = 'SampleInfo' in config</code></li>
+<li>Location: <code>immunopipe/validate_config.py:137-199</code></li>
+<li>Status: <strong>proven</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: error/warning branches at 137-163; LoadingRNAFromSeurat sets prepared/clustered defaults and <code>has_vdj = 'SampleInfo' in config</code> (193-199). Argued from code; existing tests cover config validation in <code>tests/</code> (some process tests fail for unrelated missing R package DoubletFinder per baseline).</li>
+</ul>
+<h4 id="inv-4">INV-4<a class="headerlink" href="#inv-4" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: <code>TOMLGenerator._deep_merge(a, b)</code> recursively merges nested dicts; scalar and list values in <code>b</code> replace those in <code>a</code></li>
+<li>Location: <code>immunopipe/mcp/toml_generator.py:296-313</code></li>
+<li>Status: <strong>proven</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: lines 296-313: for keys in both whose values are both dict, recurse; otherwise assign <code>b</code>'s value; keys only in <code>a</code> are retained. Deterministic test <code>test_toml_deep_merge</code> added.</li>
+</ul>
+<h4 id="inv-5">INV-5<a class="headerlink" href="#inv-5" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: <code>get_config_surface()</code> caches the pipeline config surface globally in <code>_CONFIG_SURFACE</code> after first build</li>
+<li>Location: <code>immunopipe/mcp/options.py:600-622</code></li>
+<li>Status: <strong>argued-only</strong></li>
+<li>Optimization relevance: YES — global memo keyed by nothing; pipeline class/docstring changes after first call are invisible</li>
+<li>Evidence: Argument: documented at 603-604 ('The result is cached, as building the pipeline is expensive'); global <code>_CONFIG_SURFACE</code> at 611. For a long-lived MCP server where pipeline code is fixed this is fine; for tests or dynamic pipelines the cache is stale. Flagged for caching review; no counterexample test authored.</li>
+</ul>
+<h4 id="inv-6">INV-6<a class="headerlink" href="#inv-6" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Invariant: <code>merge_configs(base, new)</code> returns TOML text; comments/formatting from both inputs are not preserved</li>
+<li>Location: <code>immunopipe/mcp/toml_generator.py:163-197; immunopipe/mcp/toml_generator.py:20-27</code></li>
+<li>Status: <strong>argued-only</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: parse via <code>_toml_loads</code> then <code>_deep_merge</code> then <code>_toml_dumps</code> (163-197); comment lines are dropped by TOML parsing. Observed <code>merge_configs('a = 1\n', 'b = 2\n')</code> -&gt; <code>a = 1\nb = 2\n</code> (no comments in input to drop, but code path has no comment preservation). Argued-only.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  <div class="footer-notes">
+    
+    Version: <div id="mike-versions"></div>
+    <div class="footer-sep"></div>
+    <a href="https://github.com/pwwang/immunopipe" title="Open repository in GitHub">Github Repo</a>
+    <div class="footer-sep"></div>Built with <a href="https://www.mkdocs.org/">MkDocs</a> using theme <a href="https://github.com/pwwang/mkdocs-rtd">mkdocs-rtd</a>.
+  </div>
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/version-select.js"></script>
+      <script src="../assets/script.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
