@@ -38,8 +38,6 @@ from biopipen.ns.scrna import (
     CellCellCommunicationPlots as CellCellCommunicationPlots_,
     PseudoBulkDEG as PseudoBulkDEG_,
 )
-from biopipen.ns.scrna_metabolic_landscape import ScrnaMetabolicLandscape
-
 # inhouse processes
 from .inhouse import (
     TOrBCellSelection as TOrBCellSelection_,
@@ -58,6 +56,8 @@ start_processes = []
 def when(
     condition: bool,
     requires: Type[Proc] | Sequence[Type[Proc]] | None = None,
+    format_doc: bool = False,
+    doc_vars: dict | None = None,
 ) -> Callable[[Type[Proc]], Type[Proc] | None]:
     """Decorator to conditionally define the processes
 
@@ -65,6 +65,8 @@ def when(
         condition: The condition to check
             If False, None is returned and the process is not defined.
         requires: The requirements of the process
+        format_doc: Whether to run annotate.format_doc on the class when enabled.
+        doc_vars: Extra variables passed to annotate.format_doc.
 
     Returns:
         The decorator function
@@ -72,6 +74,8 @@ def when(
 
     def decorator(cls: Type[Proc]) -> Type[Proc] | None:
         if condition or just_loading:
+            if format_doc:
+                cls = annotate.format_doc(cls, vars=doc_vars)  # type: ignore
             if requires is not None:
                 cls.requires = requires
             else:
@@ -84,8 +88,11 @@ def when(
 
 
 # Either has both RNA and VDJ data, or just VDJ data when LoadingRNAFromSeurat is used
-@when("SampleInfo" in config or "LoadingRNAFromSeurat" not in config)
-@annotate.format_doc(vars={"output_baseurl": TEST_OUTPUT_BASEURL})
+@when(
+    "SampleInfo" in config or "LoadingRNAFromSeurat" not in config,
+    format_doc=True,
+    doc_vars={"output_baseurl": TEST_OUTPUT_BASEURL},
+)
 class SampleInfo(SampleInfo_):
     __doc__ = """{{Summary}}
 
@@ -295,8 +302,7 @@ class SampleInfo(SampleInfo_):
 
 # When SampleInfo is used, it should always have VDJ data to be loaded
 # if has_vdj is True
-@when(SampleInfo and config.has_vdj, requires=SampleInfo)  # type: ignore
-@annotate.format_doc()
+@when(SampleInfo and config.has_vdj, requires=SampleInfo, format_doc=True)  # type: ignore
 class ScRepLoading(ScRepLoading_):
     """Load the single cell TCR/BCR data into a `scRepertoire` compatible object
 
@@ -401,8 +407,9 @@ RNAInput = LoadingRNAFromSeurat or SampleInfo
         and not LoadingRNAFromSeurat
     ),
     requires=RNAInput,
+    format_doc=True,
+    doc_vars={"output_baseurl": TEST_OUTPUT_BASEURL},
 )
-@annotate.format_doc(vars={"output_baseurl": TEST_OUTPUT_BASEURL})
 class SeuratPreparing(SeuratPreparing_):
     """{{Summary}}
 
@@ -467,8 +474,7 @@ RNAInput = SeuratPreparing or RNAInput
 
 # No matter "SeuratClusteringOfAllCells" is in the config or not
 # if TOrBCellSelection is used, meaning input RNA data has T/B cells and non-T/B cells
-@when("TOrBCellSelection" in config, requires=RNAInput)
-@annotate.format_doc()
+@when("TOrBCellSelection" in config, requires=RNAInput, format_doc=True)
 class SeuratClusteringOfAllCells(SeuratClustering_):
     """Cluster all cells, including T cells/non-T cells and B cells/non-Bcells
     using Seurat.
@@ -520,8 +526,7 @@ class SeuratClusteringOfAllCells(SeuratClustering_):
 RNAInput = SeuratClusteringOfAllCells or RNAInput
 
 
-@when(SeuratClusteringOfAllCells, requires=RNAInput)  # type: ignore
-@annotate.format_doc()
+@when(SeuratClusteringOfAllCells, requires=RNAInput, format_doc=True)  # type: ignore
 class ClusterMarkersOfAllCells(MarkersFinder_):
     """Markers for clusters of all cells.
 
@@ -569,8 +574,8 @@ class ClusterMarkersOfAllCells(MarkersFinder_):
     SeuratClusteringOfAllCells  # type: ignore
     and "TopExpressingGenesOfAllCells" in config,
     requires=RNAInput,
+    format_doc=True,
 )
-@annotate.format_doc()
 class TopExpressingGenesOfAllCells(TopExpressingGenes_):
     """Top expressing genes for clusters of all cells.
 
@@ -608,8 +613,8 @@ class TopExpressingGenesOfAllCells(TopExpressingGenes_):
 @when(
     "TOrBCellSelection" in config,
     requires=[RNAInput, VDJInput] if VDJInput else RNAInput,  # type: ignore
+    format_doc=True,
 )
-@annotate.format_doc()
 class TOrBCellSelection(TOrBCellSelection_):
     """Separate T and non-T cells and select T cells; or separate B and
     non-B cells and select B cells.
@@ -654,8 +659,8 @@ RNAInput = TOrBCellSelection or RNAInput
         )
     ),
     requires=RNAInput,
+    format_doc=True,
 )
-@annotate.format_doc()
 class SeuratClustering(SeuratClustering_):
     """Cluster all cells or selected T/B cells selected by `TOrBCellSelection`.
 
@@ -704,8 +709,7 @@ class SeuratClustering(SeuratClustering_):
 RNAInput = SeuratClustering or RNAInput
 
 
-@when("CellTypeAnnotation" in config, requires=RNAInput)
-@annotate.format_doc()
+@when("CellTypeAnnotation" in config, requires=RNAInput, format_doc=True)
 class CellTypeAnnotation(CellTypeAnnotation_):
     """Annotate all or selected T/B cell clusters.
 
@@ -783,9 +787,8 @@ class CellTypeAnnotation(CellTypeAnnotation_):
 RNAInput = CellTypeAnnotation or RNAInput
 
 
-@when("SeuratMap2Ref" in config, requires=RNAInput)
+@when("SeuratMap2Ref" in config, requires=RNAInput, format_doc=True)
 @mark(deprecated="Use CellTypeAnnotation with envs.tool = 'mapquery' instead.")
-@annotate.format_doc()
 class SeuratMap2Ref(SeuratMap2Ref_):
     """{{Summary}}
 
@@ -839,8 +842,7 @@ class SeuratMap2Ref(SeuratMap2Ref_):
 RNAInput = SeuratMap2Ref or RNAInput
 
 
-@when("SeuratSubClustering" in config, requires=RNAInput)
-@annotate.format_doc()
+@when("SeuratSubClustering" in config, requires=RNAInput, format_doc=True)
 class SeuratSubClustering(SeuratSubClustering_):
     """Sub-clustering for all or selected T/B cells.
 
@@ -870,8 +872,7 @@ class SeuratSubClustering(SeuratSubClustering_):
 RNAInput = SeuratSubClustering or RNAInput
 
 
-@when("Slingshot" in config, requires=RNAInput)
-@annotate.format_doc()
+@when("Slingshot" in config, requires=RNAInput, format_doc=True)
 class Slingshot(Slingshot_):
     """Trajectory inference using Slingshot
 
@@ -1115,8 +1116,12 @@ class ClusterMarkers(MarkersFinder_):
     order = 2
 
 
-@when("TopExpressingGenes" in config, requires=RNAInput)
-@annotate.format_doc(vars={"output_baseurl": TEST_OUTPUT_BASEURL})
+@when(
+    "TopExpressingGenes" in config,
+    requires=RNAInput,
+    format_doc=True,
+    doc_vars={"output_baseurl": TEST_OUTPUT_BASEURL},
+)
 class TopExpressingGenes(TopExpressingGenes_):
     """Top expressing genes for clusters of all or selected T/B cells.
 
@@ -1191,8 +1196,7 @@ class TopExpressingGenes(TopExpressingGenes_):
     order = 3
 
 
-@when("ModuleScoreCalculator" in config, requires=RNAInput)
-@annotate.format_doc()
+@when("ModuleScoreCalculator" in config, requires=RNAInput, format_doc=True)
 class ModuleScoreCalculator(ModuleScoreCalculator_):
     """{{Summary}}
 
@@ -1253,8 +1257,8 @@ CombinedInput = ScRepCombiningExpression or RNAInput
 @when(
     VDJInput and "CDR3Clustering" in config,  # type: ignore
     requires=CombinedInput,
+    format_doc=True,
 )
-@annotate.format_doc()
 class CDR3Clustering(CDR3Clustering_):
     """Cluster the TCR/BCR clones by their CDR3 sequences
 
@@ -1279,8 +1283,7 @@ class CDR3Clustering(CDR3Clustering_):
 CombinedInput = CDR3Clustering or CombinedInput
 
 
-@when(VDJInput and "TESSA" in config, requires=CombinedInput)  # type: ignore
-@annotate.format_doc()
+@when(VDJInput and "TESSA" in config, requires=CombinedInput, format_doc=True)  # type: ignore
 class TESSA(TESSA_):
     """{{Summary}}
 
@@ -1337,8 +1340,9 @@ class CellCellCommunication(CellCellCommunication_):
 @when(
     "CellCellCommunication" in config or "CellCellCommunicationPlots" in config,
     requires=CellCellCommunication,
+    format_doc=True,
+    doc_vars={"output_baseurl": TEST_OUTPUT_BASEURL},
 )
-@annotate.format_doc(vars={"output_baseurl": TEST_OUTPUT_BASEURL})
 class CellCellCommunicationPlots(CellCellCommunicationPlots_):
     """Visualization for cell-cell communication inference.
 
@@ -1534,8 +1538,12 @@ class SeuratClusterStats(SeuratClusterStats_):
         }
 
 
-@when(VDJInput, requires=CombinedInput)  # type: ignore
-@annotate.format_doc(vars={"output_baseurl": TEST_OUTPUT_BASEURL})
+@when(
+    VDJInput,
+    requires=CombinedInput,
+    format_doc=True,
+    doc_vars={"output_baseurl": TEST_OUTPUT_BASEURL},
+)  # type: ignore
 class ClonalStats(ClonalStats_):
     """Visualize the clonal information.
 
@@ -1699,8 +1707,12 @@ class ScFGSEA(ScFGSEA_):
     order = 9
 
 
-@when("PseudoBulkDEG" in config, requires=CombinedInput)
-@annotate.format_doc(vars={"output_baseurl": TEST_OUTPUT_BASEURL})
+@when(
+    "PseudoBulkDEG" in config,
+    requires=CombinedInput,
+    format_doc=True,
+    doc_vars={"output_baseurl": TEST_OUTPUT_BASEURL},
+)
 class PseudoBulkDEG(PseudoBulkDEG_):
     """{{Summary}}
 
@@ -1784,8 +1796,7 @@ class PseudoBulkDEG(PseudoBulkDEG_):
     order = 10
 
 
-@when("MarkersFinder" in config, requires=CombinedInput)
-@annotate.format_doc()
+@when("MarkersFinder" in config, requires=CombinedInput, format_doc=True)
 class MarkersFinder(MarkersFinder_):
     """{{Summary.short}}
 
@@ -1914,8 +1925,12 @@ class MarkersFinder(MarkersFinder_):
     order = 11
 
 
-@when(VDJInput and "CDR3AAPhyschem" in config, requires=CombinedInput)  # type: ignore
-@annotate.format_doc(vars={"output_baseurl": TEST_OUTPUT_BASEURL})
+@when(
+    VDJInput and "CDR3AAPhyschem" in config,
+    requires=CombinedInput,
+    format_doc=True,
+    doc_vars={"output_baseurl": TEST_OUTPUT_BASEURL},
+)  # type: ignore
 class CDR3AAPhyschem(CDR3AAPhyschem_):
     """CDR3 AA physicochemical feature analysis
 
@@ -1950,6 +1965,8 @@ class CDR3AAPhyschem(CDR3AAPhyschem_):
 
 
 if "ScrnaMetabolicLandscape" in config or just_loading:
+    from biopipen.ns.scrna_metabolic_landscape import ScrnaMetabolicLandscape
+
     anno = annotate(ScrnaMetabolicLandscape)
     anno.Args.metafile.attrs["readonly"] = True
     anno.Args.metafile.attrs["hidden"] = True
@@ -1969,3 +1986,12 @@ if "ScrnaMetabolicLandscape" in config or just_loading:
 
     scrna_metabolic_landscape.p_input.requires = CombinedInput  # type: ignore
     scrna_metabolic_landscape.p_input.order = 99
+
+
+def __getattr__(name: str):
+    if name == "ScrnaMetabolicLandscape":
+        from biopipen.ns.scrna_metabolic_landscape import ScrnaMetabolicLandscape
+
+        globals()["ScrnaMetabolicLandscape"] = ScrnaMetabolicLandscape
+        return ScrnaMetabolicLandscape
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

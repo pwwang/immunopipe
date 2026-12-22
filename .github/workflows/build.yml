@@ -108,6 +108,11 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Sanitize image tag
+        # Branch refs such as opt/aggressive-optimization contain '/', which is not
+        # valid in a Docker tag and made buildx fail with "invalid reference format".
+        id: tag
+        run: echo "tag=$(echo "$GITHUB_REF_NAME" | tr '/' '-')" >> "$GITHUB_OUTPUT"
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
@@ -115,4 +120,4 @@ jobs:
           pull: false
           # load: true
           file: Dockerfile
-          tags: justold/immunopipe:${{ github.ref_name }}
+          tags: justold/immunopipe:${{ steps.tag.outputs.tag }}
