@@ -1,5 +1,5 @@
 channels:
-  - pwwang  # r-ggradar, r-seuratwrappers
+  - pwwang
   - conda-forge
   - bioconda
   - nodefaults
