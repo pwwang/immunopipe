@@ -12,3 +12,8 @@ dependencies:
   - r-enrichit=0.0.4=r45_1
   - r-gglogger=0.1.9=r45_1
   - r-hitype=0.2.0=r45_1
+
+  # TEMP: conda-forge lists r-memoise 2.0.1 build r45hacb3a79_5 in repodata, but that
+  # file answers 404 on conda-static. Pin the previous build until a working one exists.
+  # Remove together with the matching pin in .github/workflows/test.yml (run 48219798893).
+  - r-memoise=2.0.1=r45hc72bb7e_4
