@@ -473,6 +473,8 @@
 # # The reduction to use.
 # # If not provided, sobj@misc$integrated_new_reduction will be used.
 # # reduction = ""
+# # Keep dims in step with RunUMAP: they share one default when unset.
+# # dims = 30
 # # See more options in https://satijalab.org/seurat/reference/findneighbors
 
 # # Arguments for FindClusters().
@@ -726,6 +728,8 @@
 # # Arguments for FindNeighbors().
 # [SeuratClustering.envs.FindNeighbors]
 # # reduction = ""
+# # Keep dims in step with RunUMAP: they share one default when unset.
+# # dims = 30
 # # See https://satijalab.org/seurat/reference/findneighbors
 
 # # Arguments for FindClusters().
@@ -997,6 +1001,8 @@
 
 # # Arguments for FindNeighbors().
 # [SeuratSubClustering.envs.FindNeighbors]
+# # Keep dims in step with RunUMAP: they share one default when unset.
+# # dims = 30
 # # See https://satijalab.org/seurat/reference/findneighbors
 
 # # Arguments for FindClusters().
